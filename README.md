@@ -1,7 +1,19 @@
 # ArduStim 6-Cylinder Full Sequential — by KRAEMER_PERF
 
 **Author:** Christopher Kraemer — KRAEMER_PERF
-**Status:** 🔧 In design — **schematic v1 ready** (wiring diagram + full pinout tables), PCB not routed yet, nothing ordered. This repository documents the project as it is being designed and built.
+
+> ## ⚠️ PROJET EN COURS DE DÉVELOPPEMENT — RIEN N'EST TERMINÉ
+>
+> **Aucune partie de ce projet n'est finie, fabriquée ni validée à ce jour.**
+> - Schéma de câblage v1 : prêt, non testé en réel
+> - PCB v1 : routé, **non fabriqué, non testé** (empreinte connecteur 88 provisoire)
+> - Version ESP32 + écran OLED : en conception
+> - Firmware : non porté, non écrit pour la v2
+> - Composants : sélectionnés, **rien n'a été commandé**
+>
+> Ce dépôt documente la conception au fur et à mesure. Ne fabriquez pas et n'utilisez pas ces fichiers en l'état : ils évolueront et peuvent contenir des erreurs non détectées.
+>
+> *Work in progress — nothing in this repository is finished, built or validated yet.*
 
 ## What is this?
 
