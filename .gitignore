@@ -1,0 +1,25 @@
+# OS / editor temp files
+.DS_Store
+Thumbs.db
+*.tmp
+*.bak
+*~
+
+# CAD / EDA temp & autosave (EasyEDA, KiCad, Fusion, etc.)
+*.zip.tmp
+*-backups/
+*.sch-bak
+*.pcb-bak
+_autosave*
+*.lck
+
+# Slicer temp files (Creality Print / Bambu Studio / OrcaSlicer)
+*.gcode.tmp
+*.3mf.tmp
+~*.3mf
+*.slice
+
+# Build / export scratch (keep final Gerbers & STL under version control)
+out/
+build/
+__pycache__/
