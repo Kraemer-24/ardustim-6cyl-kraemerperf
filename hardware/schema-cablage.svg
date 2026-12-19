@@ -1,0 +1,269 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1680" height="1240" viewBox="0 0 1680 1240">
+<title>Schéma de câblage — ArduStim 6 cylindres full sequential — KRAEMER_PERF</title>
+<desc>Conception : Christopher Kraemer — KRAEMER_PERF. Schéma de principe v1 — brochage Motronic M50B25TU (3.3.1) vérifié : Bentley, TECm, rusEFI.</desc>
+<rect x="0" y="0" width="1680" height="1240" fill="#ffffff"/>
+<rect x="10" y="10" width="1660" height="1220" rx="10" fill="none" stroke="#14406b" stroke-width="2.4" opacity="1"/>
+<text x="840.0" y="48" font-family="DejaVu Sans, Arial, sans-serif" font-size="23" font-weight="bold" text-anchor="middle" fill="#14406b">SIMULATEUR DE BANC — ArduStim 6 CYLINDRES FULL SEQUENTIAL</text>
+<text x="840.0" y="74" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" text-anchor="middle" fill="#333">Schéma de montage / câblage — calculateur Speeduino STM32F407 (M50, prise Motronic 88 broches)</text>
+<text x="840.0" y="96" font-family="DejaVu Sans, Arial, sans-serif" font-size="12.5" text-anchor="middle" fill="#555">Conception : Christopher Kraemer — KRAEMER_PERF   •   Schéma de principe v1 — brochage Motronic M50B25TU (3.3.1) vérifié : Bentley, TECm, rusEFI (détails dans SCHEMA.md)</text>
+<rect x="30" y="120" width="470" height="300" rx="6" fill="#fdf6e3" stroke="#14406b" stroke-width="2" opacity="1"/>
+<text x="44" y="148" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" font-weight="bold" letter-spacing="1" text-anchor="start" fill="#14406b">1 — ALIMENTATION (banc uniquement)</text>
+<text x="44" y="172" font-family="DejaVu Sans, Arial, sans-serif" font-size="12.5" text-anchor="start" fill="#111">Entrée 12 V — alim. de banc à courant limité</text>
+<rect x="44" y="190" width="92" height="58" rx="6" fill="#fff" stroke="#222" stroke-width="1.6" opacity="1"/>
+<text x="90" y="210" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" font-weight="bold" text-anchor="middle" fill="#111">J1</text>
+<text x="90" y="228" font-family="DejaVu Sans, Arial, sans-serif" font-size="11" text-anchor="middle" fill="#111">+12 V   GND</text>
+<line x1="136" y1="208" x2="180" y2="208" stroke="#222" stroke-width="1.6"/>
+<rect x="180" y="196" width="74" height="24" rx="6" fill="#fff" stroke="#222" stroke-width="1.6" opacity="1"/>
+<text x="217" y="212" font-family="DejaVu Sans, Arial, sans-serif" font-size="11.5" font-weight="bold" text-anchor="middle" fill="#111">F1 — 3 A</text>
+<line x1="254" y1="208" x2="278" y2="208" stroke="#222" stroke-width="1.6"/>
+<polyline points="278,194 278,222 302,208 278,194" fill="#fff" stroke="#222" stroke-width="1.6"/>
+<line x1="276" y1="194" x2="276" y2="222" stroke="#222" stroke-width="1.6"/>
+<line x1="304" y1="194" x2="304" y2="222" stroke="#222" stroke-width="1.6"/>
+<line x1="304" y1="208" x2="336" y2="208" stroke="#222" stroke-width="1.6"/>
+<text x="292" y="186" font-family="DejaVu Sans, Arial, sans-serif" font-size="11" font-weight="bold" text-anchor="middle" fill="#111">D1</text>
+<rect x="336" y="196" width="84" height="24" rx="6" fill="#fff" stroke="#222" stroke-width="1.6" opacity="1"/>
+<text x="378" y="212" font-family="DejaVu Sans, Arial, sans-serif" font-size="11" font-weight="bold" text-anchor="middle" fill="#111">F2 polyfuse</text>
+<line x1="420" y1="208" x2="516" y2="208" stroke="#222" stroke-width="1.6"/>
+<text x="516" y="200" font-family="DejaVu Sans, Arial, sans-serif" font-size="11.5" font-weight="bold" text-anchor="end" fill="#a33">+12V_PWR</text>
+<text x="44" y="248" font-family="DejaVu Sans, Arial, sans-serif" font-size="11.5" font-style="italic" text-anchor="start" fill="#444">F1 : fusible lame 3 A en série dès l'entrée (porte-fusible en ligne).</text>
+<text x="44" y="266" font-family="DejaVu Sans, Arial, sans-serif" font-size="11.5" font-style="italic" text-anchor="start" fill="#444">D1 : protection contre l'inversion de polarité. F2 : polyfuse rail puissance.</text>
+<rect x="44" y="288" width="200" height="62" rx="6" fill="#fff" stroke="#222" stroke-width="1.6" opacity="1"/>
+<text x="144" y="310" font-family="DejaVu Sans, Arial, sans-serif" font-size="12.5" font-weight="bold" text-anchor="middle" fill="#111">RÉGULATEUR 5 V</text>
+<text x="144" y="328" font-family="DejaVu Sans, Arial, sans-serif" font-size="11" text-anchor="middle" fill="#a33">type : à confirmer</text>
+<line x1="150" y1="288" x2="150" y2="208" stroke="#222" stroke-width="1.6"/>
+<circle cx="360" cy="208" r="3.4" fill="#222"/>
+<line x1="244" y1="319" x2="516" y2="319" stroke="#222" stroke-width="1.6"/>
+<text x="516" y="311" font-family="DejaVu Sans, Arial, sans-serif" font-size="11.5" font-weight="bold" text-anchor="end" fill="#a33">+5V</text>
+<text x="44" y="372" font-family="DejaVu Sans, Arial, sans-serif" font-size="11.5" font-style="italic" text-anchor="start" fill="#444">Rail +5V : Nano, potentiomètres, logique, AD9833.</text>
+<rect x="44" y="392" width="458" height="118" rx="6" fill="#eef4ea" stroke="#3a6b35" stroke-width="1.4" opacity="1"/>
+<text x="54" y="416" font-family="DejaVu Sans, Arial, sans-serif" font-size="12.5" font-weight="bold" text-anchor="start" fill="#3a6b35">MASSES — point unique (étoile)</text>
+<text x="54" y="438" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" text-anchor="start" fill="#111">GND_SIG (Nano, capteurs, LED IGN) ──┐</text>
+<text x="54" y="458" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" text-anchor="start" fill="#111">GND_PWR (charges INJ, relais) ──────┴──► réunies en UN seul point,</text>
+<text x="54" y="478" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" text-anchor="start" fill="#111">côté potentiomètres, puis vers J1 GND.</text>
+<text x="54" y="500" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" font-style="italic" text-anchor="start" fill="#444">Aucun autre pont entre les deux masses sur la carte.</text>
+<rect x="530" y="120" width="330" height="300" rx="6" fill="#eaf2fb" stroke="#14406b" stroke-width="2" opacity="1"/>
+<text x="544" y="148" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" font-weight="bold" letter-spacing="1" text-anchor="start" fill="#14406b">2 — ARDUINO NANO + ARDU-STIM</text>
+<rect x="570" y="162" width="250" height="150" rx="6" fill="#fff" stroke="#14406b" stroke-width="1.8" opacity="1"/>
+<text x="695" y="184" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" font-weight="bold" text-anchor="middle" fill="#111">ARDUINO NANO (USB-C)</text>
+<text x="584" y="206" font-family="DejaVu Sans, Arial, sans-serif" font-size="11.5" font-weight="bold" text-anchor="start" fill="#111">D8</text>
+<text x="642" y="206" font-family="DejaVu Sans, Arial, sans-serif" font-size="11" text-anchor="start" fill="#111">vilebrequin — motif 60-2</text>
+<text x="584" y="225" font-family="DejaVu Sans, Arial, sans-serif" font-size="11.5" font-weight="bold" text-anchor="start" fill="#111">D9</text>
+<text x="642" y="225" font-family="DejaVu Sans, Arial, sans-serif" font-size="11" text-anchor="start" fill="#111">came — full sequential</text>
+<text x="584" y="244" font-family="DejaVu Sans, Arial, sans-serif" font-size="11.5" font-weight="bold" text-anchor="start" fill="#111">D10</text>
+<text x="642" y="244" font-family="DejaVu Sans, Arial, sans-serif" font-size="11" text-anchor="start" fill="#111">2e came (réservée)</text>
+<text x="584" y="263" font-family="DejaVu Sans, Arial, sans-serif" font-size="11.5" font-weight="bold" text-anchor="start" fill="#111">D11</text>
+<text x="642" y="263" font-family="DejaVu Sans, Arial, sans-serif" font-size="11" text-anchor="start" fill="#111">SPI SDATA → AD9833 *</text>
+<text x="584" y="282" font-family="DejaVu Sans, Arial, sans-serif" font-size="11.5" font-weight="bold" text-anchor="start" fill="#111">D13</text>
+<text x="642" y="282" font-family="DejaVu Sans, Arial, sans-serif" font-size="11" text-anchor="start" fill="#111">SPI SCLK → AD9833 *</text>
+<text x="584" y="301" font-family="DejaVu Sans, Arial, sans-serif" font-size="11.5" font-weight="bold" text-anchor="start" fill="#111">A0</text>
+<text x="642" y="301" font-family="DejaVu Sans, Arial, sans-serif" font-size="11" text-anchor="start" fill="#111">POT_RPM (régime)</text>
+<text x="544" y="344" font-family="DejaVu Sans, Arial, sans-serif" font-size="10.5" text-anchor="start" fill="#111">+5V / GND : rail +5V / GND_SIG — USB-C : interface PC</text>
+<text x="544" y="366" font-family="DejaVu Sans, Arial, sans-serif" font-size="11.5" text-anchor="start" fill="#111">POT_RPM 10 kΩ : +5V — curseur → A0 — GND_SIG</text>
+<text x="544" y="388" font-family="DejaVu Sans, Arial, sans-serif" font-size="11" text-anchor="start" fill="#a33">* SPI AD9833 à confirmer : FSYNC à affecter,</text>
+<text x="544" y="404" font-family="DejaVu Sans, Arial, sans-serif" font-size="11" text-anchor="start" fill="#a33">  D10 réservée à la 2e came (voir SCHEMA.md).</text>
+<rect x="890" y="120" width="760" height="300" rx="6" fill="#f2f7ee" stroke="#14406b" stroke-width="2" opacity="1"/>
+<text x="904" y="148" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" font-weight="bold" letter-spacing="1" text-anchor="start" fill="#14406b">3 — SIGNAUX VERS LE CALCULATEUR</text>
+<rect x="904" y="164" width="732" height="118" rx="6" fill="#fff" stroke="#222" stroke-width="1.6" opacity="1"/>
+<text x="918" y="188" font-family="DejaVu Sans, Arial, sans-serif" font-size="12.5" font-weight="bold" text-anchor="start" fill="#111">ÉTAGE DE SORTIE BUFFERISÉ — vilebrequin / came</text>
+<text x="918" y="212" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" text-anchor="start" fill="#111">D8 ──► buffer ──► CRANK_OUT</text>
+<text x="918" y="234" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" text-anchor="start" fill="#111">D9 ──► buffer ──► CAM_OUT</text>
+<text x="918" y="256" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" text-anchor="start" fill="#555">D10 ─► 2e came (réservée)</text>
+<rect x="1220" y="178" width="130" height="42" rx="6" fill="#fdf6e3" stroke="#a33" stroke-width="1.4" opacity="1"/>
+<text x="1285" y="196" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="bold" text-anchor="middle" fill="#a33">JP-LVL</text>
+<text x="1285" y="212" font-family="DejaVu Sans, Arial, sans-serif" font-size="10.5" text-anchor="middle" fill="#a33">5 V (défaut) / 12 V</text>
+<text x="1368" y="186" font-family="DejaVu Sans, Arial, sans-serif" font-size="11.5" font-weight="bold" text-anchor="start" fill="#a33">⚠ ADAPTATION VR OBLIGATOIRE</text>
+<text x="1368" y="204" font-family="DejaVu Sans, Arial, sans-serif" font-size="11" text-anchor="start" fill="#111">avant l'entrée VR (MAX9926) du F407 :</text>
+<text x="1368" y="220" font-family="DejaVu Sans, Arial, sans-serif" font-size="11" text-anchor="start" fill="#111">atténuation / mise en forme, validation</text>
+<text x="1368" y="236" font-family="DejaVu Sans, Arial, sans-serif" font-size="11" text-anchor="start" fill="#111">à l'oscilloscope — jamais en direct.</text>
+<text x="1368" y="254" font-family="DejaVu Sans, Arial, sans-serif" font-size="11" text-anchor="start" fill="#a33">Schéma d'adaptation : à confirmer.</text>
+<text x="1368" y="270" font-family="DejaVu Sans, Arial, sans-serif" font-size="11" font-style="italic" text-anchor="start" fill="#444">Points de test : TP_CRANK, TP_CAM.</text>
+<text x="904" y="296" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="bold" text-anchor="start" fill="#111">POTENTIOMÈTRES CAPTEURS — chacun : +5V / GND_SIG / curseur 0-5 V → calculateur, point de test sur le curseur</text>
+<rect x="904" y="310" width="118" height="76" rx="6" fill="#fff" stroke="#222" stroke-width="1.6" opacity="1"/>
+<text x="963" y="332" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="bold" text-anchor="middle" fill="#111">TPS</text>
+<text x="963" y="350" font-family="DejaVu Sans, Arial, sans-serif" font-size="11" text-anchor="middle" fill="#111">10 kΩ</text>
+<text x="963" y="372" font-family="DejaVu Sans, Arial, sans-serif" font-size="11.5" font-weight="bold" text-anchor="middle" fill="#a33">TPS_SIG</text>
+<rect x="1028" y="310" width="118" height="76" rx="6" fill="#fff" stroke="#222" stroke-width="1.6" opacity="1"/>
+<text x="1087" y="332" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="bold" text-anchor="middle" fill="#111">MAP</text>
+<text x="1087" y="350" font-family="DejaVu Sans, Arial, sans-serif" font-size="11" text-anchor="middle" fill="#111">10 kΩ</text>
+<text x="1087" y="372" font-family="DejaVu Sans, Arial, sans-serif" font-size="11.5" font-weight="bold" text-anchor="middle" fill="#a33">MAP_SIG</text>
+<rect x="1152" y="310" width="118" height="76" rx="6" fill="#fff" stroke="#222" stroke-width="1.6" opacity="1"/>
+<text x="1211" y="332" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="bold" text-anchor="middle" fill="#111">IAT</text>
+<text x="1211" y="350" font-family="DejaVu Sans, Arial, sans-serif" font-size="11" text-anchor="middle" fill="#111">10 kΩ</text>
+<text x="1211" y="372" font-family="DejaVu Sans, Arial, sans-serif" font-size="11.5" font-weight="bold" text-anchor="middle" fill="#a33">IAT_SIG</text>
+<rect x="1276" y="310" width="118" height="76" rx="6" fill="#fff" stroke="#222" stroke-width="1.6" opacity="1"/>
+<text x="1335" y="332" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="bold" text-anchor="middle" fill="#111">CLT</text>
+<text x="1335" y="350" font-family="DejaVu Sans, Arial, sans-serif" font-size="11" text-anchor="middle" fill="#111">100 kΩ</text>
+<text x="1335" y="372" font-family="DejaVu Sans, Arial, sans-serif" font-size="11.5" font-weight="bold" text-anchor="middle" fill="#a33">CLT_SIG</text>
+<rect x="1400" y="310" width="118" height="76" rx="6" fill="#fff" stroke="#222" stroke-width="1.6" opacity="1"/>
+<text x="1459" y="332" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="bold" text-anchor="middle" fill="#111">O2 / lambda</text>
+<text x="1459" y="350" font-family="DejaVu Sans, Arial, sans-serif" font-size="11" text-anchor="middle" fill="#111">10 kΩ</text>
+<text x="1459" y="372" font-family="DejaVu Sans, Arial, sans-serif" font-size="11.5" font-weight="bold" text-anchor="middle" fill="#a33">O2_SIG</text>
+<rect x="1524" y="310" width="118" height="76" rx="6" fill="#fff" stroke="#222" stroke-width="1.6" opacity="1"/>
+<text x="1583" y="332" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="bold" text-anchor="middle" fill="#111">SPARE ×1-2</text>
+<text x="1583" y="350" font-family="DejaVu Sans, Arial, sans-serif" font-size="11" text-anchor="middle" fill="#111">10 kΩ</text>
+<text x="1583" y="372" font-family="DejaVu Sans, Arial, sans-serif" font-size="11.5" font-weight="bold" text-anchor="middle" fill="#a33">SPARE_SIG</text>
+<text x="904" y="412" font-family="DejaVu Sans, Arial, sans-serif" font-size="11.5" font-style="italic" text-anchor="start" fill="#444">CLT en 100 kΩ (courbe de la sonde d'eau) ; autres en 10 kΩ. O2 = large bande 0-5 V uniquement.</text>
+<rect x="890" y="440" width="760" height="150" rx="6" fill="#fbf0f6" stroke="#14406b" stroke-width="2" opacity="1"/>
+<text x="904" y="468" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" font-weight="bold" letter-spacing="1" text-anchor="start" fill="#14406b">4 — SECTION CLIQUETIS — AD9833 (DDS)</text>
+<rect x="904" y="484" width="250" height="84" rx="6" fill="#fff" stroke="#222" stroke-width="1.6" opacity="1"/>
+<text x="1029" y="506" font-family="DejaVu Sans, Arial, sans-serif" font-size="12.5" font-weight="bold" text-anchor="middle" fill="#111">MODULE CJMCU-9833</text>
+<text x="1029" y="526" font-family="DejaVu Sans, Arial, sans-serif" font-size="11.5" text-anchor="middle" fill="#111">AD9833 — sinus 5 à 15 kHz</text>
+<text x="1029" y="544" font-family="DejaVu Sans, Arial, sans-serif" font-size="11" text-anchor="middle" fill="#111">alim. +5V / GND_SIG</text>
+<text x="1029" y="560" font-family="DejaVu Sans, Arial, sans-serif" font-size="11" text-anchor="middle" fill="#a33">SPI depuis le Nano *</text>
+<line x1="1154" y1="526" x2="1220" y2="526" stroke="#222" stroke-width="1.6"/>
+<text x="1187" y="518" font-family="DejaVu Sans, Arial, sans-serif" font-size="11" font-weight="bold" text-anchor="middle" fill="#111">OUT</text>
+<rect x="1220" y="492" width="170" height="68" rx="6" fill="#fff" stroke="#222" stroke-width="1.6" opacity="1"/>
+<text x="1305" y="514" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="bold" text-anchor="middle" fill="#111">ATTÉNUATEURS ×2</text>
+<text x="1305" y="532" font-family="DejaVu Sans, Arial, sans-serif" font-size="11" text-anchor="middle" fill="#111">pot. niveau par sortie</text>
+<text x="1305" y="548" font-family="DejaVu Sans, Arial, sans-serif" font-size="11" font-weight="bold" text-anchor="middle" fill="#a33">démarrer au MINIMUM</text>
+<line x1="1390" y1="510" x2="1446" y2="510" stroke="#222" stroke-width="1.6"/>
+<line x1="1390" y1="542" x2="1446" y2="542" stroke="#222" stroke-width="1.6"/>
+<text x="1452" y="514" font-family="DejaVu Sans, Arial, sans-serif" font-size="11.5" font-weight="bold" text-anchor="start" fill="#a33">KNK1_SIG → cliquetis 1</text>
+<text x="1452" y="546" font-family="DejaVu Sans, Arial, sans-serif" font-size="11.5" font-weight="bold" text-anchor="start" fill="#a33">KNK2_SIG → cliquetis 2</text>
+<text x="904" y="582" font-family="DejaVu Sans, Arial, sans-serif" font-size="11.5" font-style="italic" text-anchor="start" fill="#444">Option non tranchée : 1 module commuté sur les 2 sorties (dessiné ici) ou 2e module AD9833 pour 2 voies simultanées indépendantes.</text>
+<rect x="30" y="440" width="830" height="470" rx="6" fill="#eef6fb" stroke="#14406b" stroke-width="2" opacity="1"/>
+<text x="44" y="468" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" font-weight="bold" letter-spacing="1" text-anchor="start" fill="#14406b">5 — RETOURS DU CALCULATEUR : INJECTEURS + ALLUMAGE (LED + CHARGES)</text>
+<text x="44" y="492" font-family="DejaVu Sans, Arial, sans-serif" font-size="13.5" font-weight="bold" text-anchor="start" fill="#14406b">Ordre physique d'affichage des LED (ordre d'allumage) :  1 — 5 — 3 — 6 — 2 — 4</text>
+<rect x="44" y="506" width="500" height="128" rx="6" fill="#fff" stroke="#222" stroke-width="1.6" opacity="1"/>
+<text x="58" y="528" font-family="DejaVu Sans, Arial, sans-serif" font-size="12.5" font-weight="bold" text-anchor="start" fill="#111">CANAL INJECTEUR TYPE (×6 : INJ1…INJ6)</text>
+<text x="58" y="550" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" text-anchor="start" fill="#111">+12V_PWR ──► LED + R série ──► nœud INJn ◄── calculateur</text>
+<text x="58" y="570" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" text-anchor="start" fill="#111">JP-INJn : charge ciment 15 Ω / 10 W branchée en parallèle de la LED</text>
+<text x="58" y="590" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" text-anchor="start" fill="#111">Le calculateur commande par la masse (sortie collecteur ouvert / low-side)</text>
+<text x="58" y="612" font-family="DejaVu Sans, Arial, sans-serif" font-size="11.5" font-style="italic" text-anchor="start" fill="#444">JP-INJn ouvert = LED seule (débogage doux) • fermé = LED + charge réelle</text>
+<text x="58" y="628" font-family="DejaVu Sans, Arial, sans-serif" font-size="11" font-style="italic" text-anchor="start" fill="#a33">Valeur R LED : indicative, à confirmer au routage.</text>
+<rect x="560" y="506" width="316" height="128" rx="6" fill="#fff" stroke="#222" stroke-width="1.6" opacity="1"/>
+<text x="574" y="528" font-family="DejaVu Sans, Arial, sans-serif" font-size="12.5" font-weight="bold" text-anchor="start" fill="#111">CANAL ALLUMAGE TYPE (×6)</text>
+<text x="574" y="550" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" text-anchor="start" fill="#111">broche IGNn ──► R + LED ──► GND_SIG</text>
+<text x="574" y="572" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="bold" text-anchor="start" fill="#a33">LED UNIQUEMENT.</text>
+<text x="574" y="592" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" text-anchor="start" fill="#111">Jamais de vraie bobine ni de charge</text>
+<text x="574" y="610" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" text-anchor="start" fill="#111">résistive sur les sorties allumage.</text>
+<text x="574" y="628" font-family="DejaVu Sans, Arial, sans-serif" font-size="11" font-style="italic" text-anchor="start" fill="#a33">Polarité exacte : à confirmer (F407).</text>
+<text x="44" y="662" font-family="DejaVu Sans, Arial, sans-serif" font-size="12.5" font-weight="bold" text-anchor="start" fill="#111">LES 12 CANAUX, dans l'ordre d'affichage (allumage 1-5-3-6-2-4) :</text>
+<rect x="44" y="674" width="128" height="54" rx="6" fill="#fff" stroke="#222" stroke-width="1.6" opacity="1"/>
+<text x="108" y="696" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" font-weight="bold" text-anchor="middle" fill="#111">INJ1</text>
+<text x="108" y="716" font-family="DejaVu Sans, Arial, sans-serif" font-size="10.5" text-anchor="middle" fill="#111">LED + charge 15 Ω</text>
+<rect x="180" y="674" width="128" height="54" rx="6" fill="#fff" stroke="#222" stroke-width="1.6" opacity="1"/>
+<text x="244" y="696" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" font-weight="bold" text-anchor="middle" fill="#111">INJ5</text>
+<text x="244" y="716" font-family="DejaVu Sans, Arial, sans-serif" font-size="10.5" text-anchor="middle" fill="#111">LED + charge 15 Ω</text>
+<rect x="316" y="674" width="128" height="54" rx="6" fill="#fff" stroke="#222" stroke-width="1.6" opacity="1"/>
+<text x="380" y="696" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" font-weight="bold" text-anchor="middle" fill="#111">INJ3</text>
+<text x="380" y="716" font-family="DejaVu Sans, Arial, sans-serif" font-size="10.5" text-anchor="middle" fill="#111">LED + charge 15 Ω</text>
+<rect x="452" y="674" width="128" height="54" rx="6" fill="#fff" stroke="#222" stroke-width="1.6" opacity="1"/>
+<text x="516" y="696" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" font-weight="bold" text-anchor="middle" fill="#111">INJ6</text>
+<text x="516" y="716" font-family="DejaVu Sans, Arial, sans-serif" font-size="10.5" text-anchor="middle" fill="#111">LED + charge 15 Ω</text>
+<rect x="588" y="674" width="128" height="54" rx="6" fill="#fff" stroke="#222" stroke-width="1.6" opacity="1"/>
+<text x="652" y="696" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" font-weight="bold" text-anchor="middle" fill="#111">INJ2</text>
+<text x="652" y="716" font-family="DejaVu Sans, Arial, sans-serif" font-size="10.5" text-anchor="middle" fill="#111">LED + charge 15 Ω</text>
+<rect x="724" y="674" width="128" height="54" rx="6" fill="#fff" stroke="#222" stroke-width="1.6" opacity="1"/>
+<text x="788" y="696" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" font-weight="bold" text-anchor="middle" fill="#111">INJ4</text>
+<text x="788" y="716" font-family="DejaVu Sans, Arial, sans-serif" font-size="10.5" text-anchor="middle" fill="#111">LED + charge 15 Ω</text>
+<rect x="44" y="738" width="128" height="54" rx="6" fill="#fff" stroke="#222" stroke-width="1.6" opacity="1"/>
+<text x="108" y="760" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" font-weight="bold" text-anchor="middle" fill="#111">IGN1</text>
+<text x="108" y="780" font-family="DejaVu Sans, Arial, sans-serif" font-size="10.5" text-anchor="middle" fill="#111">LED seule</text>
+<rect x="180" y="738" width="128" height="54" rx="6" fill="#fff" stroke="#222" stroke-width="1.6" opacity="1"/>
+<text x="244" y="760" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" font-weight="bold" text-anchor="middle" fill="#111">IGN5</text>
+<text x="244" y="780" font-family="DejaVu Sans, Arial, sans-serif" font-size="10.5" text-anchor="middle" fill="#111">LED seule</text>
+<rect x="316" y="738" width="128" height="54" rx="6" fill="#fff" stroke="#222" stroke-width="1.6" opacity="1"/>
+<text x="380" y="760" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" font-weight="bold" text-anchor="middle" fill="#111">IGN3</text>
+<text x="380" y="780" font-family="DejaVu Sans, Arial, sans-serif" font-size="10.5" text-anchor="middle" fill="#111">LED seule</text>
+<rect x="452" y="738" width="128" height="54" rx="6" fill="#fff" stroke="#222" stroke-width="1.6" opacity="1"/>
+<text x="516" y="760" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" font-weight="bold" text-anchor="middle" fill="#111">IGN6</text>
+<text x="516" y="780" font-family="DejaVu Sans, Arial, sans-serif" font-size="10.5" text-anchor="middle" fill="#111">LED seule</text>
+<rect x="588" y="738" width="128" height="54" rx="6" fill="#fff" stroke="#222" stroke-width="1.6" opacity="1"/>
+<text x="652" y="760" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" font-weight="bold" text-anchor="middle" fill="#111">IGN2</text>
+<text x="652" y="780" font-family="DejaVu Sans, Arial, sans-serif" font-size="10.5" text-anchor="middle" fill="#111">LED seule</text>
+<rect x="724" y="738" width="128" height="54" rx="6" fill="#fff" stroke="#222" stroke-width="1.6" opacity="1"/>
+<text x="788" y="760" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" font-weight="bold" text-anchor="middle" fill="#111">IGN4</text>
+<text x="788" y="780" font-family="DejaVu Sans, Arial, sans-serif" font-size="10.5" text-anchor="middle" fill="#111">LED seule</text>
+<rect x="44" y="808" width="818" height="84" rx="6" fill="#fff" stroke="#222" stroke-width="1.6" opacity="1"/>
+<text x="58" y="830" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="bold" text-anchor="start" fill="#111">LED AUXILIAIRES (même principe que les canaux IGN, LED + résistance série) :</text>
+<text x="58" y="854" font-family="DejaVu Sans, Arial, sans-serif" font-size="12.5" text-anchor="start" fill="#111">FP (pompe à essence)   •   IDLE (ralenti PWM)   •   MIL (voyant moteur / check)   •   AUX1 (libre)   •   AUX2 (libre)</text>
+<text x="58" y="878" font-family="DejaVu Sans, Arial, sans-serif" font-size="11.5" font-style="italic" text-anchor="start" fill="#444">Option non tranchée : mini-relais 5 V en parallèle des LED pompe + check pour le retour sonore.</text>
+<rect x="890" y="610" width="760" height="300" rx="6" fill="#fdf6e3" stroke="#14406b" stroke-width="2" opacity="1"/>
+<text x="904" y="638" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" font-weight="bold" letter-spacing="1" text-anchor="start" fill="#14406b">6 — CONNECTEUR MOTRONIC 88 BROCHES + BORNIER BREAKOUT</text>
+<rect x="904" y="654" width="470" height="210" rx="6" fill="#fff" stroke="#14406b" stroke-width="1.8" opacity="1"/>
+<text x="1139" y="676" font-family="DejaVu Sans, Arial, sans-serif" font-size="12.5" font-weight="bold" text-anchor="middle" fill="#111">CONNECTEUR 88 BROCHES FEMELLE (type Motronic)</text>
+<text x="1139" y="694" font-family="DejaVu Sans, Arial, sans-serif" font-size="11" text-anchor="middle" fill="#555">monté face arrière / latérale — branchement direct sur le F407</text>
+<text x="918" y="716" font-family="DejaVu Sans, Arial, sans-serif" font-size="11.5" font-weight="bold" text-anchor="start" fill="#111">CRANK br.16/43 • CAM br.17</text>
+<text x="1190" y="716" font-family="DejaVu Sans, Arial, sans-serif" font-size="11" text-anchor="start" fill="#111">entrées rotation (adapt. VR)</text>
+<text x="918" y="736" font-family="DejaVu Sans, Arial, sans-serif" font-size="11.5" font-weight="bold" text-anchor="start" fill="#111">TPS·73 MAP·41 IAT·77 CLT·78 O2·13</text>
+<text x="1190" y="736" font-family="DejaVu Sans, Arial, sans-serif" font-size="11" text-anchor="start" fill="#111">entrées capteurs 0-5 V</text>
+<text x="918" y="756" font-family="DejaVu Sans, Arial, sans-serif" font-size="11.5" font-weight="bold" text-anchor="start" fill="#111">KNK1 br.70 • KNK2 br.69 • masse 71</text>
+<text x="1190" y="756" font-family="DejaVu Sans, Arial, sans-serif" font-size="11" text-anchor="start" fill="#111">entrées cliquetis 1 et 2</text>
+<text x="918" y="776" font-family="DejaVu Sans, Arial, sans-serif" font-size="10.5" font-weight="bold" text-anchor="start" fill="#111">INJ 33 32 31 5 3 4 · IGN 50 51 52 23 25 24</text>
+<text x="1190" y="776" font-family="DejaVu Sans, Arial, sans-serif" font-size="11" text-anchor="start" fill="#111">sorties → bloc 5</text>
+<text x="918" y="796" font-family="DejaVu Sans, Arial, sans-serif" font-size="11.5" font-weight="bold" text-anchor="start" fill="#111">FP 1 • IDLE 2+29 • MIL 8 • AUX1/2 : ?</text>
+<text x="1190" y="796" font-family="DejaVu Sans, Arial, sans-serif" font-size="11" text-anchor="start" fill="#111">sorties aux. → LED</text>
+<text x="918" y="816" font-family="DejaVu Sans, Arial, sans-serif" font-size="11.5" font-weight="bold" text-anchor="start" fill="#111">+12V br.54+56 (perm. 26)</text>
+<text x="1190" y="816" font-family="DejaVu Sans, Arial, sans-serif" font-size="11" text-anchor="start" fill="#111">GND P 6·15·34·55 / S 28·44</text>
+<text x="918" y="842" font-family="DejaVu Sans, Arial, sans-serif" font-size="11.5" font-weight="bold" text-anchor="start" fill="#14406b">Broches vérifiées : Bentley M3.3.1 × TECm — voir SCHEMA.md §3.</text>
+<text x="918" y="860" font-family="DejaVu Sans, Arial, sans-serif" font-size="11" text-anchor="start" fill="#a33">+5V capteurs = sortie calculateur br.59 • AUX1/AUX2 : ?</text>
+<rect x="1390" y="654" width="246" height="210" rx="6" fill="#fff" stroke="#222" stroke-width="1.6" opacity="1"/>
+<text x="1513" y="676" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="bold" text-anchor="middle" fill="#111">BORNIER À VIS (breakout)</text>
+<text x="1404" y="700" font-family="DejaVu Sans, Arial, sans-serif" font-size="11.5" text-anchor="start" fill="#111">En parallèle du connecteur 88,</text>
+<text x="1404" y="718" font-family="DejaVu Sans, Arial, sans-serif" font-size="11.5" text-anchor="start" fill="#111">chaque ligne étiquetée des deux</text>
+<text x="1404" y="736" font-family="DejaVu Sans, Arial, sans-serif" font-size="11.5" text-anchor="start" fill="#111">côtés. Points de test prioritaires :</text>
+<text x="1404" y="758" font-family="DejaVu Sans, Arial, sans-serif" font-size="11.5" text-anchor="start" fill="#111">• vilebrequin / came</text>
+<text x="1404" y="776" font-family="DejaVu Sans, Arial, sans-serif" font-size="11.5" text-anchor="start" fill="#111">• MAP / TPS</text>
+<text x="1404" y="794" font-family="DejaVu Sans, Arial, sans-serif" font-size="11.5" text-anchor="start" fill="#111">• sorties cliquetis du F407</text>
+<text x="1404" y="812" font-family="DejaVu Sans, Arial, sans-serif" font-size="11" text-anchor="start" fill="#111">  (aux. 0-5 V ×2 + CAN via CANable,</text>
+<text x="1404" y="828" font-family="DejaVu Sans, Arial, sans-serif" font-size="11" text-anchor="start" fill="#111">  appareil externe, hors carte)</text>
+<text x="904" y="880" font-family="DejaVu Sans, Arial, sans-serif" font-size="11.5" font-style="italic" text-anchor="start" fill="#444">EGT : HORS CARTE — entrées thermocouple K testées au simulateur externe (millivolts, mini-K). Jamais de 5 V sur une entrée EGT.</text>
+<text x="904" y="898" font-family="DejaVu Sans, Arial, sans-serif" font-size="11.5" font-style="italic" text-anchor="start" fill="#444">Double vérification du câblage 88 broches avant chaque première mise sous tension d'une nouvelle configuration.</text>
+<polyline points="500,319 515,319 515,200 528,200" fill="none" stroke="#a33" stroke-width="1.8"/>
+<text x="505" y="310" font-family="DejaVu Sans, Arial, sans-serif" font-size="11.5" font-weight="bold" text-anchor="middle" fill="#a33">+5V</text>
+<polyline points="500,319 872,319 872,300 888,300" fill="none" stroke="#a33" stroke-width="1.4" stroke-dasharray="5,4"/>
+<polyline points="500,208 520,208 520,985 28,985 28,912" fill="none" stroke="#b8860b" stroke-width="1.6" stroke-dasharray="7,4"/>
+<text x="300" y="978" font-family="DejaVu Sans, Arial, sans-serif" font-size="11.5" font-weight="bold" text-anchor="middle" fill="#b8860b">+12V_PWR (charges INJ)</text>
+<polyline points="862,200 878,200 878,208 888,208" fill="none" stroke="#14406b" stroke-width="1.8"/>
+<text x="880" y="192" font-family="DejaVu Sans, Arial, sans-serif" font-size="11.5" font-weight="bold" text-anchor="middle" fill="#a33">D8/D9</text>
+<polyline points="862,330 876,330 876,500 888,500" fill="none" stroke="#8b3a62" stroke-width="1.6" stroke-dasharray="5,4"/>
+<text x="880" y="420" font-family="DejaVu Sans, Arial, sans-serif" font-size="11.5" font-weight="bold" text-anchor="middle" fill="#8b3a62">SPI *</text>
+<text x="1636" y="148" font-family="DejaVu Sans, Arial, sans-serif" font-size="11" font-weight="bold" text-anchor="end" fill="#14406b">sorties → connecteur 88 (bloc 6)</text>
+<polyline points="1520,592 1520,640 1652,640" fill="none" stroke="#8b3a62" stroke-width="1.6"/>
+<text x="1580" y="632" font-family="DejaVu Sans, Arial, sans-serif" font-size="11.5" font-weight="bold" text-anchor="middle" fill="#8b3a62">KNK1/2</text>
+<polyline points="1050,912 1050,940 500,940 500,912" fill="none" stroke="#14406b" stroke-width="2"/>
+<text x="775" y="932" font-family="DejaVu Sans, Arial, sans-serif" font-size="11.5" font-weight="bold" text-anchor="middle" fill="#14406b">INJ1…6 / IGN1…6 / FP / IDLE / MIL / AUX (retours du calculateur)</text>
+<text x="30" y="1212" font-family="DejaVu Sans, Arial, sans-serif" font-size="11.5" text-anchor="start" fill="#555">Firmware Ardu-Stim : projet open source de la communauté Speeduino (mention conservée, partie firmware uniquement).  •  Banc uniquement — aucun branchement au véhicule.</text>
+<text x="1650" y="1212" font-family="DejaVu Sans, Arial, sans-serif" font-size="11.5" text-anchor="end" fill="#555">Schéma v1 — 2026-12-19 — à valider par Christopher avant routage PCB</text>
+<rect x="30" y="1000" width="1620" height="190" rx="6" fill="#eaf7f0" stroke="#14406b" stroke-width="2" opacity="1"/>
+<text x="44" y="1028" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" font-weight="bold" letter-spacing="1" text-anchor="start" fill="#14406b">7 — BUS CAN DE BANC (calculateur F407 — transceiver SN65HVD230)</text>
+<text x="44" y="1050" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" text-anchor="start" fill="#111">Diffusion « CAN dashboard » du calculateur au format CAN Speeduino (régime, MAP, températures, niveaux cliquetis…) — le bus sert à AFFICHER et à ÉCOUTER pendant les essais, il ne fait pas partie des signaux simulés.</text>
+<rect x="44" y="1062" width="460" height="116" rx="6" fill="#fff" stroke="#222" stroke-width="1.6" opacity="1"/>
+<text x="58" y="1084" font-family="DejaVu Sans, Arial, sans-serif" font-size="12.5" font-weight="bold" text-anchor="start" fill="#111">SOURCE — SORTIE CAN DU CALCULATEUR</text>
+<text x="58" y="1103" font-family="DejaVu Sans, Arial, sans-serif" font-size="11.5" text-anchor="start" fill="#111">CAN-H / CAN-L reprises sur le bornier à vis</text>
+<text x="58" y="1119" font-family="DejaVu Sans, Arial, sans-serif" font-size="11.5" text-anchor="start" fill="#111">étiqueté (breakout, bloc 6) — paire torsadée.</text>
+<text x="58" y="1135" font-family="DejaVu Sans, Arial, sans-serif" font-size="11.5" text-anchor="start" fill="#111">Motronic M50 d'origine : PAS de CAN. Sur le F407,</text>
+<text x="58" y="1151" font-family="DejaVu Sans, Arial, sans-serif" font-size="11.5" font-weight="bold" text-anchor="start" fill="#a33">CAN sur broches libres du 88 (AUX1/AUX2 « ? »), à affecter.</text>
+<text x="58" y="1167" font-family="DejaVu Sans, Arial, sans-serif" font-size="11.5" text-anchor="start" fill="#111">Transceiver du F407 : SN65HVD230 (3,3 V).</text>
+<line x1="504" y1="1120" x2="518" y2="1120" stroke="#222" stroke-width="1.6"/>
+<rect x="518" y="1062" width="590" height="116" rx="6" fill="#fff" stroke="#222" stroke-width="1.6" opacity="1"/>
+<text x="532" y="1084" font-family="DejaVu Sans, Arial, sans-serif" font-size="12.5" font-weight="bold" text-anchor="start" fill="#111">BUS DE BANC — TERMINAISONS 120 Ω (JP-CAN-TERM)</text>
+<text x="855" y="1099" font-family="DejaVu Sans, Arial, sans-serif" font-size="9.5" text-anchor="middle" fill="#555">prises ① et ② en parallèle sur le bus</text>
+<text x="532" y="1124" font-family="DejaVu Sans, Arial, sans-serif" font-size="11.5" font-weight="bold" text-anchor="start" fill="#111">CAN-H</text>
+<text x="532" y="1144" font-family="DejaVu Sans, Arial, sans-serif" font-size="11.5" font-weight="bold" text-anchor="start" fill="#111">CAN-L</text>
+<line x1="588" y1="1120" x2="640" y2="1120" stroke="#0e7a5f" stroke-width="1.8"/>
+<line x1="588" y1="1140" x2="640" y2="1140" stroke="#0e7a5f" stroke-width="1.8"/>
+<rect x="640" y="1106" width="70" height="48" rx="4" fill="#fff" stroke="#222" stroke-width="1.6" opacity="1"/>
+<text x="675" y="1127" font-family="DejaVu Sans, Arial, sans-serif" font-size="11" font-weight="bold" text-anchor="middle" fill="#111">120 Ω</text>
+<text x="675" y="1144" font-family="DejaVu Sans, Arial, sans-serif" font-size="8" text-anchor="middle" fill="#111">JP-CAN-TERM</text>
+<line x1="710" y1="1120" x2="1000" y2="1120" stroke="#0e7a5f" stroke-width="1.8"/>
+<line x1="710" y1="1140" x2="1000" y2="1140" stroke="#0e7a5f" stroke-width="1.8"/>
+<circle cx="855" cy="1120" r="3.2" fill="#0e7a5f"/>
+<circle cx="855" cy="1140" r="3.2" fill="#0e7a5f"/>
+<rect x="1000" y="1106" width="70" height="48" rx="4" fill="#fff" stroke="#222" stroke-width="1.6" opacity="1"/>
+<text x="1035" y="1127" font-family="DejaVu Sans, Arial, sans-serif" font-size="11" font-weight="bold" text-anchor="middle" fill="#111">120 Ω</text>
+<text x="1035" y="1144" font-family="DejaVu Sans, Arial, sans-serif" font-size="8" text-anchor="middle" fill="#111">JP-CAN-TERM</text>
+<line x1="1070" y1="1120" x2="1108" y2="1120" stroke="#0e7a5f" stroke-width="1.8"/>
+<line x1="1070" y1="1140" x2="1108" y2="1140" stroke="#0e7a5f" stroke-width="1.8"/>
+<text x="532" y="1170" font-family="DejaVu Sans, Arial, sans-serif" font-size="11" font-weight="bold" text-anchor="start" fill="#a33">Consigne : terminaison ACTIVÉE côté carte si le calculateur est en bout de ligne.</text>
+<line x1="1108" y1="1120" x2="1122" y2="1120" stroke="#222" stroke-width="1.6"/>
+<rect x="1122" y="1062" width="514" height="116" rx="6" fill="#fff" stroke="#222" stroke-width="1.6" opacity="1"/>
+<text x="1136" y="1084" font-family="DejaVu Sans, Arial, sans-serif" font-size="12.5" font-weight="bold" text-anchor="start" fill="#111">POINTS DE BRANCHEMENT SUR LE BUS</text>
+<text x="1136" y="1103" font-family="DejaVu Sans, Arial, sans-serif" font-size="11.5" font-weight="bold" text-anchor="start" fill="#111">① Gauge.S (Sorek) — afficheur CAN de banc</text>
+<text x="1136" y="1119" font-family="DejaVu Sans, Arial, sans-serif" font-size="11.5" text-anchor="start" fill="#111">12 V banc + masse + CAN-H/L : CAN dashboard en direct</text>
+<text x="1136" y="1135" font-family="DejaVu Sans, Arial, sans-serif" font-size="11.5" text-anchor="start" fill="#111">(protocole Speeduino) + enregistrement du trafic brut (SD),</text>
+<text x="1136" y="1151" font-family="DejaVu Sans, Arial, sans-serif" font-size="11.5" text-anchor="start" fill="#111">consultation WiFi par téléphone — sniffing de base sans PC.</text>
+<text x="1136" y="1167" font-family="DejaVu Sans, Arial, sans-serif" font-size="11.5" font-weight="bold" text-anchor="start" fill="#111">② CANable (USB-CAN) — sniffing fin : nécessite un PC (SavvyCAN).</text>
+</svg>
