@@ -1,7 +1,7 @@
 # ArduStim 6-Cylinder Full Sequential — by KRAEMER_PERF
 
 **Author:** Christopher Kraemer — KRAEMER_PERF
-**Status:** 🔧 In design — PCB not routed yet, nothing ordered. This repository documents the project as it is being designed and built.
+**Status:** 🔧 In design — **schematic v1 ready** (wiring diagram + full pinout tables), PCB not routed yet, nothing ordered. This repository documents the project as it is being designed and built.
 
 ## What is this?
 
@@ -33,9 +33,12 @@ The design targets a **6-cylinder engine in full sequential** injection and igni
 
 ## Repository layout
 
+- [`docs/NOTICE_MONTAGE.md`](docs/NOTICE_MONTAGE.md) — **assembly manual** (in French): step-by-step build, first power-up procedure, troubleshooting
+- [`hardware/schema-cablage.svg`](hardware/schema-cablage.svg) — **schematic v1** (wiring diagram, 7 blocks, incl. the bench CAN bus)
+- [`hardware/SCHEMA.md`](hardware/SCHEMA.md) — wiring tables: verified Motronic 88-pin pinout (M50B25TU, Motronic 3.3.1), Nano pinout, jumper settings, open points
 - [`docs/SPEC.md`](docs/SPEC.md) — full design specification (in French)
-- [`BOM.md`](BOM.md) — bill of materials
-- [`hardware/`](hardware/) — schematic and PCB (to come)
+- [`BOM.md`](BOM.md) — bill of materials (workshop stock, prepared cart — not ordered — and additions)
+- [`hardware/`](hardware/) — schematic (v1 delivered) and PCB (to be routed)
 - [`firmware/`](firmware/) — Ardu-Stim firmware notes and settings
 - [`enclosure/`](enclosure/) — 3D-printed enclosure (modelled after the PCB is final)
 
@@ -62,4 +65,4 @@ Hardware designs in this repository are released under the **CERN Open Hardware 
 
 ## En résumé (français)
 
-Banc de test moteur pour calculateur Speeduino STM32F407 maison (BMW M50 turbo, prise Motronic 88 broches). Il simule tous les signaux d'un moteur réel — vilebrequin 60-2 + came pour le full sequential 6 cylindres (ordre 1-5-3-6-2-4), capteurs par potentiomètres (RPM, TPS, MAP, IAT, CLT, O2), cliquetis par AD9833 double sortie — et visualise les 12 sorties du calculateur (6 injecteurs avec charges réelles commutables + 6 allumages) par LED. Boîtier imprimé 3D en PETG. Projet en conception : PCB à router, rien de commandé. Le cahier des charges complet est dans [`docs/SPEC.md`](docs/SPEC.md).
+Banc de test moteur pour calculateur Speeduino STM32F407 maison (BMW M50 turbo, prise Motronic 88 broches). Il simule tous les signaux d'un moteur réel — vilebrequin 60-2 + came pour le full sequential 6 cylindres (ordre 1-5-3-6-2-4), capteurs par potentiomètres (RPM, TPS, MAP, IAT, CLT, O2), cliquetis par AD9833 double sortie — et visualise les 12 sorties du calculateur (6 injecteurs avec charges réelles commutables + 6 allumages) par LED. Boîtier imprimé 3D en PETG. Projet en conception : **schéma v1 prêt** (voir [`hardware/schema-cablage.svg`](hardware/schema-cablage.svg) et la [notice de montage](docs/NOTICE_MONTAGE.md)), PCB à router, rien de commandé. Le cahier des charges complet est dans [`docs/SPEC.md`](docs/SPEC.md).
