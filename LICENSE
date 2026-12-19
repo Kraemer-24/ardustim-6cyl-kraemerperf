@@ -1,0 +1,42 @@
+Licence for the hardware designs in this repository
+=====================================================
+
+The hardware designs in this repository (schematics, PCB layouts, and
+mechanical / enclosure designs) are released under the:
+
+    CERN Open Hardware Licence Version 2 — Strongly Reciprocal
+    (CERN-OHL-S v2)
+
+Author / licensor: Christopher Kraemer (KRAEMER_PERF).
+
+Why this licence
+----------------
+The hardware designs in this repository are original designs by
+Christopher Kraemer (KRAEMER_PERF), created for use with the
+open-source Ardu-Stim firmware and the Speeduino ecosystem.
+CERN-OHL-S v2 is a licence written specifically for open hardware: it
+lets anyone study, build, modify and share these designs, while
+requiring attribution to the author and that modified versions of the
+hardware design be shared under the same licence.
+
+Official text
+-------------
+The authoritative, complete text of CERN-OHL-S v2 is published by CERN
+and the Open Hardware Repository (OHWR) and is intentionally not
+reproduced in this file:
+
+    https://ohwr.org/cern_ohl_s_v2.txt
+
+In case of any difference, the official text published at that address
+prevails over this summary.
+
+Scope notes
+-----------
+- This licence covers the original design work in this repository
+  (the PCB design and the 3D-printed enclosure).
+- The Ardu-Stim firmware is NOT included in this repository and remains
+  under its own licence, held by its authors (David Andruczyk /
+  Speeduino project). See the firmware/README.md file.
+- Product names cited (Speeduino, Arduino, Motronic, Creality, FNIRSI)
+  belong to their respective owners and are mentioned for description
+  only.
