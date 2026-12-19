@@ -2,6 +2,21 @@
 
 Prices observed on AliExpress on 2026-12-18. **Nothing has been ordered** — the selection below is a prepared cart, awaiting an explicit go-ahead.
 
+## 0. Already in workshop stock / already owned — do NOT buy
+
+Confirmed by Christopher on 2026-12-19:
+
+| Item | Status | Role in the project |
+|---|---|---|
+| **LEDs** (workshop stock) | ✅ In stock | 12 INJ/IGN channels + pump, idle, check, spare outputs |
+| **Resistors** (workshop stock) | ✅ In stock | LED series resistors, attenuators, misc. |
+| **ESP32 boards** (workshop stock) | ✅ In stock (reserve) | **Not used in the v1 design** — kept in reserve; the simulator core is the Arduino Nano (cart §1) |
+| **Gauge.S (Sorek) CAN display ×2** | ✅ Already owned (×2) | Bench CAN display: live "CAN dashboard" data from the ECU, raw CAN traffic logging on SD card, WiFi dashboard from a phone — see hardware/SCHEMA.md §3.2 |
+| Bench power supply (current-limited) | ✅ In workshop | 12 V bench input |
+| PETG / ASA filament | ✅ Workshop stock | Enclosure (see enclosure/README.md) |
+
+The LED kit and resistor kit in the cart (§1) remain useful as top-up stock, but the workshop stock already covers the build's needs for these two lines.
+
 ## 1. Already selected (AliExpress cart, checked total: 125,93 € — NOT ordered)
 
 | Item | Price observed | Role in the project |
@@ -10,7 +25,7 @@ Prices observed on AliExpress on 2026-12-18. **Nothing has been ordered** — th
 | CJMCU-9833 AD9833 DDS module | 10,89 € (+3,06 € shipping) | Knock simulation section, 5–15 kHz sine |
 | Type-K thermocouple simulator | 24,19 € | Testing the ECU's 6 EGT inputs (millivolts) |
 | FNIRSI DSO510 oscilloscope | 42,59 € | Validation of every signal |
-| USB-CAN CANable | 10,89 € | Checking CAN dashboard frames / knock data |
+| USB-CAN CANable | 10,89 € | Checking CAN dashboard frames / knock data — **in the AliExpress cart, NOT ordered** |
 | Cement resistors 10 W 15 Ω ×10 | 4,29 € | Real loads for the 6 injector outputs |
 | WH148 potentiometers 10 kΩ ×10 | 2,99 € | TPS, MAP, IAT, O2, RPM, spares |
 | 5 mm LED kit (100 pcs) | 2,30 € | 12 INJ/IGN channels + pump, check, spares |
