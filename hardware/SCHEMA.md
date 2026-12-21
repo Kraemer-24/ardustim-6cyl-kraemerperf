@@ -81,7 +81,9 @@ Chaque broche utilisée par la carte a été confirmée par **au moins deux** de
 - **Broche 26** — numéro certain (alimentation 12 V du DME), nature débattue : « 12 V permanent, borne 30 » (Bentley) contre « 12 V commuté » (TECm). Sans impact au banc si le F407 est alimenté en 54/56.
 - **AUX1 / AUX2** — voir §4.3 : sorties libres du F407, affectation à choisir par Christopher.
 
-**Connectique :** connecteur **femelle 88 broches type Motronic** monté en face arrière ou latérale (branchement direct sur le calculateur, comme dans la voiture) **+ bornier à vis étiqueté en parallèle** (breakout) reprenant chaque ligne, pour intercepter/mesurer facilement — points de test prioritaires : vilebrequin, came, MAP, TPS. Chaque ligne est étiquetée côté PCB (sérigraphie) et côté faisceau.
+**Connectique :** connecteur **femelle 88 broches type Motronic** monté en face arrière ou latérale (branchement direct sur le calculateur, comme dans la voiture) **+ bornier à pince étiqueté en parallèle** (breakout) reprenant chaque ligne, pour intercepter/mesurer facilement — points de test prioritaires : vilebrequin, came, MAP, TPS. Chaque ligne est étiquetée côté PCB (sérigraphie) et côté faisceau.
+
+**Borniers breakout à pince (depuis le 2026-12-19) :** sur le PCB, les borniers breakout **JB1–JB11** sont des **borniers à pince à ressort push-in** (type Phoenix PT 1,5, 3 positions, pas 3,5 mm), et non des borniers à vis : les fils de la prise 88 s'y enfoncent et s'en retirent **sans outil ni soudure**. C'est ce qui permet de **réarranger le brochage en quelques minutes** selon le calculateur testé : **M50 (Bosch Motronic 3.3.1) ou M52 (Siemens MS41) — même prise 88, mais brochages différents**. Les borniers d'alimentation et de CAN dédiés (J1, JCAN1, JCAN2) restent des borniers à vis, inchangés.
 
 **⚠ Adaptation VR :** le signal Ardu-Stim est un carré logique 5 V ; l'entrée vilebrequin du F407 passe par un conditionneur VR type MAX9926 qui attend un signal différentiel alternatif. **Ne jamais brancher le carré en direct** : l'étage d'adaptation (atténuation / mise en forme) est prévu au dossier simulateur, son **schéma exact est à confirmer**, et le signal doit être **validé à l'oscilloscope** avant tout branchement.
 
@@ -95,7 +97,7 @@ Le Motronic M50 d'origine n'a **pas de bus CAN** : le CAN est une fonction du ca
 
 | Élément | Détail |
 |---|---|
-| Reprise du bus | CAN-H / CAN-L reprises depuis le calculateur sur le **bornier à vis étiqueté** (breakout, en parallèle du connecteur 88) ; **paire torsadée** entre la carte et les appareils de banc |
+| Reprise du bus | CAN-H / CAN-L reprises depuis le calculateur sur le **bornier à pince étiqueté** (breakout JB6, en parallèle du connecteur 88) ; **paire torsadée** entre la carte et les appareils de banc |
 | Terminaisons | **120 Ω commutable par cavalier (JP-CAN-TERM)** à **chaque extrémité** du bus de banc. **Consigne : terminaison activée côté carte si le calculateur est en bout de ligne** — un bus CAN sain compte exactement deux terminaisons de 120 Ω, une à chaque bout |
 | Branchement n°1 — **Gauge.S (Sorek)** | Afficheur CAN de banc : alimentation **12 V banc + masse + CAN-H / CAN-L**. Il affiche **en direct** les données CAN dashboard du calculateur pendant les essais (le protocole CAN Speeduino est reconnu nativement). Bonus : il peut **enregistrer le trafic CAN brut sur sa carte SD** et se consulter en **WiFi depuis un téléphone** → sniffing de base **sans PC** |
 | Branchement n°2 — **CANable (USB-CAN)** | Sniffing et analyse fine des trames (décodage, enregistrement long) — **nécessite un PC** (logiciel SavvyCAN). Déjà au panier AliExpress (voir SPEC §3.1) |

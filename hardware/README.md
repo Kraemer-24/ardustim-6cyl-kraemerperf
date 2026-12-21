@@ -1,18 +1,31 @@
 # Hardware
 
-**Status: schematic v1 delivered — PCB not routed yet, nothing ordered.**
+**Status: schematic v1 + PCB v1 routed (2026-12-19), Gerber exported — nothing ordered. Human checks listed in the PCB v1 section below are required before fabrication.**
 
 ## What is in this folder
 
-- **[`schema-cablage.svg`](schema-cablage.svg)** — the board schematic (wiring diagram, v1, 2026-12-19), in 7 blocks: ① power supply, ② Nano + Ardu-Stim, ③ signals to the ECU, ④ AD9833 knock section, ⑤ INJ/IGN returns + LEDs + loads, ⑥ Motronic 88-pin connector + screw-terminal breakout, ⑦ bench CAN bus.
+- **[`schema-cablage.svg`](schema-cablage.svg)** — the board schematic (wiring diagram, v1, 2026-12-19), in 7 blocks: ① power supply, ② Nano + Ardu-Stim, ③ signals to the ECU, ④ AD9833 knock section, ⑤ INJ/IGN returns + LEDs + loads, ⑥ Motronic 88-pin connector + spring-terminal breakout, ⑦ bench CAN bus.
 - **[`SCHEMA.md`](SCHEMA.md)** — the complete wiring tables behind the drawing: nets, Nano pinout, signals to the ECU, injector/ignition returns, jumper settings, open points (§8) and the bench power-up procedure (§9).
 - **[`../docs/NOTICE_MONTAGE.md`](../docs/NOTICE_MONTAGE.md)** — the full assembly manual (in French): step-by-step build, first power-up checks, troubleshooting.
+- **[`kicad/`](kicad/)** — the KiCad 7 project (schematic + routed PCB + custom `KP` symbol/footprint libraries).
+- **[`gerber/ardustim-kraemerperf-gerber.zip`](gerber/ardustim-kraemerperf-gerber.zip)** — Gerber set + Excellon drill file, ready to upload to JLCPCB.
+- **[`apercu-carte.png`](apercu-carte.png)** — top-view render of the routed board.
+
+## PCB v1 (2026-12-19)
+
+- **Board:** 160 × 100 mm, 2 layers, through-hole throughout (hand soldering). 103 components, 76 nets, 35 vias.
+- **Fabrication parameters retained:** 2 layers, **1.6 mm**, **black solder mask**, **HASL** finish, **quantity 5**.
+- **Routing:** KiCad 7 + Freerouting; power nets (+12 V / +5 V / GND_PWR / injector returns) widened selectively up to 1.0 mm, pre-routed 2.0 mm power buses. Grounds `GND_SIG` / `GND_PWR` kept separate, joined at a single star point (NT1) as specified.
+- **Verification (custom DRC on the KiCad geometry engine — KiCad 7.0 has no CLI DRC):** **0 shorts, 0 unconnected nets, 0 edge-clearance violations**; minimum measured clearance 0.20 mm (design rule 0.2 mm; the two tightest spots are at potentiometer mounting lugs, exactly 0.20 mm).
+- **Update 2026-12-19 — breakout blocks are now push-in spring terminals:** JB1–JB11 use the footprint `TerminalBlock_Phoenix:TerminalBlock_Phoenix_PT-1,5-3-3.5-H_1x03_P3.50mm_Horizontal` (**Phoenix Contact PT 1,5 push-in spring**, 3 positions, 3.5 mm pitch) instead of the previous 4Ucon screw blocks. The PT pads coincide **exactly** with the old footprint (same pad positions, 2.4 mm pads, 1.2 mm drills), so **no track was moved or re-routed**; the board was re-verified after the swap (**0 shorts, 0 unconnected, min clearance 0.20 mm** — unchanged) and the Gerber set + preview were regenerated. Why: the 88-pin harness plug is a wired (crimp) connector whose wires land on JB1–JB11; spring clamps let that wiring be **rearranged in minutes, without tools or soldering**, when switching between ECU pinouts — **M50 (Bosch Motronic 3.3.1) vs M52 (Siemens MS41): same 88-pin plug, different pinout**. The power/CAN screw blocks (J1, JCAN1, JCAN2 — Phoenix MKDS) are unchanged. Note: the PT body is ≈ 0.9 mm deeper toward the board centre than the old screw block (courtyard), with no new overlap (one pre-existing courtyard overlap, MH1/JB1, actually disappeared).
+- **Open points of SCHEMA §8 frozen for this v1 (choices, not guesses):** 5 V regulator = **LM7805 (TO-220)**; LED series resistors = **470 Ω** (IGN channels) / **1 kΩ** (INJ + aux channels, 12 V rail); AD9833 **FSYNC → Nano D7**, SPI on D11/D13; **CAN on terminal block only** (no 88-pin assignment); **AUX1 → pin 36** (EVAP purge), **AUX2 → pin 48** (A/C relay) — the two candidate pins from SCHEMA §3.1; crank/cam buffers = 2N7000 open-drain with pull-ups to the JP-LVL rail (5 V default).
+- ⚠️ **Before ordering — human checks:** (1) the Motronic 88 footprint is a **2×44 / 2.54 mm placeholder geometry** — measure the real connector before fabrication; (2) 2N7000 pin order (assumed S-G-D) and IGN LED polarity (SCHEMA §8.6) to confirm on the bench; (3) several courtyard boxes overlap in dense areas (cement resistors vs LEDs/jumpers, CAN parts vs potentiometers, DPWR LED vs mounting hole MH4) — parts are not shorted, but mechanical fit must be checked at assembly; (4) the VR adaptation stage is **not** on this board (test points / breakout only), as per SCHEMA §3.
 
 ## Schematic state (v1)
 
 - **Motronic 88-pin pinout filled in and cross-checked** for the **M50B25TU DME (Bosch Motronic 3.3.1)**: every pin used by the board was confirmed by at least two independent sources (Bentley E36 Service Manual §130 via projekt36, Electromotive TECm manual §7.4, rusEFI BMW Motronic 88 adapter) — sources and residual uncertainties are documented in [`SCHEMA.md`](SCHEMA.md) §3.1. ⚠️ Not to be confused with the Motronic 3.1 (M50 without VANOS), whose pinout differs.
 - **Bench CAN bus included** (block ⑦): CAN-H / CAN-L breakout with switchable 120 Ω terminations (JP-CAN-TERM), connection points for the Gauge.S CAN display (already owned, ×2) and a CANable USB-CAN adapter for frame sniffing — see [`SCHEMA.md`](SCHEMA.md) §3.2.
-- **Still to come:** the EasyEDA source files, the **PCB layout** (target format ~160 × 100 mm, 2 layers, through-hole components preferred for hand soldering) and the **Gerber files** for JLCPCB / PCBWay. The exact board dimensions will be frozen at routing — the 3D enclosure is modelled from these, never before.
+- **Still to come:** the EasyEDA source files. The **PCB layout** (160 × 100 mm, 2 layers, through-hole) and the **Gerber files** for JLCPCB are delivered — see the PCB v1 section below. The 3D enclosure can now be modelled from the frozen board dimensions.
 
 ## Open points — honestly listed
 
@@ -43,7 +56,7 @@ This board is an **original design by Christopher Kraemer (KRAEMER_PERF)**, draw
 - 6 INJ + 6 IGN LED channels (full sequential), silkscreened in firing order 1-5-3-6-2-4
 - Jumper-switchable real injector loads (10 W / 15 Ω cement resistors)
 - Dual-output AD9833 knock simulation section (5–15 kHz)
-- Motronic 88-pin ECU connector + labelled screw-terminal breakout
+- Motronic 88-pin ECU connector + labelled push-in spring-terminal breakout (JB1–JB11, reconfigurable M50/M52)
 - 3 A fused, reverse-polarity-protected bench input
 
-Nothing in this folder is fabrication-ready yet: the schematic v1 awaits validation and PCB routing, and nothing has been ordered.
+The PCB v1 Gerber set is exported and passed the geometry checks above, but it is **not** fabrication-released until the human checks in the PCB v1 section are done (the Motronic 88 footprint geometry is the blocking one). Nothing has been ordered.
