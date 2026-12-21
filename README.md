@@ -1,6 +1,6 @@
 # ArduStim 6-Cylinder Full Sequential — by KRAEMER_PERF
 
-**Author:** Christopher Kraemer — KRAEMER_PERF
+**Author:** KRAEMER_PERF
 
 > ## ⚠️ PROJET EN COURS DE DÉVELOPPEMENT — RIEN N'EST TERMINÉ
 >
@@ -67,7 +67,7 @@ The design targets a **6-cylinder engine in full sequential** injection and igni
 
 The crank/cam signal generation runs the **Ardu-Stim firmware** (open-source engine-simulator firmware, released under its own licence): https://github.com/speeduino/Ardu-Stim — see [`firmware/`](firmware/) for the settings used in this project.
 
-The simulator board itself — schematic, PCB layout, feature set and 3D-printed enclosure — is an **original design by Christopher Kraemer (KRAEMER_PERF)**, drawn to his own specification: 6-cylinder full sequential, dual-output AD9833 knock section, Motronic 88-pin integration.
+The simulator board itself — schematic, PCB layout, feature set and 3D-printed enclosure — is an **original design by KRAEMER_PERF**, drawn to his own specification: 6-cylinder full sequential, dual-output AD9833 knock section, Motronic 88-pin integration.
 
 ## Licence
 
