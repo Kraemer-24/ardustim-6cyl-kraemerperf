@@ -11,7 +11,6 @@ Confirmed by KRAEMER_PERF on 2026-12-19:
 | **LEDs** (workshop stock) | ✅ In stock | 12 INJ/IGN channels + pump, idle, check, spare outputs |
 | **Resistors** (workshop stock) | ✅ In stock | LED series resistors, attenuators, misc. |
 | **ESP32 boards** (workshop stock) | ✅ In stock (reserve) | **Not used in the v1 design** — kept in reserve; the simulator core is the Arduino Nano (cart §1) |
-| **Gauge.S (Sorek) CAN display ×2** | ✅ Already owned (×2) | Bench CAN display: live "CAN dashboard" data from the ECU, raw CAN traffic logging on SD card, WiFi dashboard from a phone — see hardware/SCHEMA.md §3.2 |
 | Bench power supply (current-limited) | ✅ In workshop | 12 V bench input |
 | PETG / ASA filament | ✅ Workshop stock | Enclosure (see enclosure/README.md) |
 
