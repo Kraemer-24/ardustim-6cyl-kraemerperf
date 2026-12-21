@@ -4,7 +4,7 @@ Prices observed on AliExpress on 2026-12-18. **Nothing has been ordered** — th
 
 ## 0. Already in workshop stock / already owned — do NOT buy
 
-Confirmed by Christopher on 2026-12-19:
+Confirmed by KRAEMER_PERF on 2026-12-19:
 
 | Item | Status | Role in the project |
 |---|---|---|
