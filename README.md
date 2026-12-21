@@ -21,6 +21,16 @@ A bench-test engine simulator for a home-built **Speeduino STM32F407 ECU** (BMW 
 
 The design targets a **6-cylinder engine in full sequential** injection and ignition, firing order **1-5-3-6-2-4**.
 
+## Assembled by KRAEMER_PERF — coming soon
+
+> 🔧 **Don't want to solder it yourself?** An assembly service is planned: the board **fully assembled and bench-tested by KRAEMER_PERF**, ready to plug into your ECU.
+>
+> **Status: COMING SOON.** The service opens as soon as the first v1 board is fabricated and validated — the project is still in development and nothing is tested yet (see the banner above).
+>
+> With an assembled unit you can test your **Speeduino, MegaSquirt or rusEFI** ECU on the bench — every sensor, injector and ignition channel — *before* it goes anywhere near your engine.
+>
+> Contact: GitHub or Instagram **@kraemer_perf**.
+
 ## Features
 
 - **12 output LEDs** — 6 injector + 6 ignition channels, silkscreened in firing order 1-5-3-6-2-4 so a phasing error is visible at a glance
