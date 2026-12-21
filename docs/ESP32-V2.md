@@ -226,7 +226,7 @@ Navigation : **tourner** = faire défiler / changer la valeur, **appui court** =
 | Potentiomètres capteurs | **Inchangés** (rails +5 V, curseurs directs au calculateur) |
 | Borniers breakout **à pince** | **Inchangés** (modification v1 en cours, indépendante) |
 | Connecteur 88 broches à fils + adaptation VR | **Inchangés** |
-| Bus CAN de banc (Gauge.S, CANable) | **Inchangé** — il appartient au calculateur, pas au simulateur |
+| Bus CAN de banc (afficheur CAN au choix, CANable) | **Inchangé** — il appartient au calculateur, pas au simulateur |
 | Alimentation/protections (F1 3 A, D1, polyfuses, masses séparées) | **Inchangées**, hors redimensionnement du régulateur 5 V |
 | Boîtier / façade | **À reprendre** : fenêtre écran, bouton d'encodeur, accès USB de l'ESP32 ; les perçages potentiomètres/LED sont conservés |
 

@@ -21,7 +21,7 @@ Il fait trois choses :
 Sections complémentaires intégrées au schéma :
 
 - **Cliquetis** : module DDS **AD9833** (sinus réglable 5-15 kHz) à **deux sorties**, une par capteur de cliquetis d'origine.
-- **Bus CAN de banc** : reprise CAN-H / CAN-L du calculateur pour un afficheur **Gauge.S** (déjà en possession, voir §4) et un adaptateur **CANable** (sniffing).
+- **Bus CAN de banc** : reprise CAN-H / CAN-L du calculateur pour un afficheur **CAN au choix de l'utilisateur** (voir §4) et un adaptateur **CANable** (sniffing).
 - **EGT** : les entrées thermocouple du calculateur se testent avec un simulateur type K **externe** (hors carte, voir §6.9).
 
 Le calculateur se branche comme dans la voiture, sur le **connecteur femelle Motronic 88 broches**, doublé d'un **bornier à vis étiqueté** (breakout) pour mesurer et intercepter chaque ligne.
@@ -96,7 +96,7 @@ Le détail chiffré est dans [`BOM.md`](../BOM.md). Statut honnête au 2026-12-1
 | **LED** (stock atelier) | 12 voies INJ/IGN + pompe, ralenti, check, sorties libres |
 | **Résistances** (stock atelier) | Résistances série des LED (valeurs indicatives ~330 Ω-1 kΩ selon le rail — à figer au routage, `SCHEMA.md` §8.5), atténuateurs, divers |
 | **ESP32** (stock atelier, en réserve) | **Non utilisés dans le schéma v1** — gardés en réserve pour un usage futur éventuel ; le cœur du simulateur est l'Arduino Nano du panier |
-| **Gauge.S (Sorek) ×2** — déjà en possession | Afficheur CAN de banc : affiche en direct les données « CAN dashboard » du calculateur, enregistre le trafic CAN brut sur carte SD, consultable en WiFi depuis un téléphone (§6.8). Un exemplaire suffit au banc ; le second reste disponible pour la voiture |
+| **Afficheur CAN au choix** — non fourni | Dashboard CAN de banc compatible avec le format « CAN dashboard » Speeduino : affiche en direct les données du calculateur (§6.8). Modèle libre (afficheur du commerce, écran DIY…) ; l'enregistrement du trafic CAN dépend du modèle choisi |
 | Alimentation de banc à courant limité | Voir §3 |
 | Filament PETG (ou ASA) | Boîtier (§6.9) — imprimante Creality K2 Plus, buse 0,6 mm |
 
@@ -249,13 +249,13 @@ Retours de masse des charges → `GND_PWR`.
 
 **Contrôle** : relecture complète du câblage 88 broches, ligne par ligne, **avant** tout branchement (§7, contrôle n°1). C'est le contrôle le plus important de la notice.
 
-### Étape 8 — Bus CAN de banc : Gauge.S et CANable
+### Étape 8 — Bus CAN de banc : afficheur CAN et CANable
 
 *Références : schéma bloc ⑦ ; `SCHEMA.md` §3.2 et §7 (JP-CAN-TERM).*
 
 1. Reprendre **CAN-H / CAN-L** depuis le calculateur sur le bornier (en parallèle du connecteur 88) ; câbler le bus en **paire torsadée**. Le Motronic d'origine n'a pas de CAN : sur le F407, le bus sort du transceiver **SN65HVD230** et sortira sur des broches libres du connecteur 88 (candidates : AUX1/AUX2) ou directement sur le bornier — affectation définitive à figer au routage (`SCHEMA.md` §8.9).
 2. **Terminaisons** : cavaliers **JP-CAN-TERM** (un par extrémité du bus) = 120 Ω entre CAN-H et CAN-L. Un bus CAN sain compte **exactement deux** terminaisons de 120 Ω, **une à chaque extrémité**. Côté carte, fermer le JP-CAN-TERM local si le calculateur est en bout de ligne.
-3. **Branchement n°1 — Gauge.S (déjà en possession, ×2)** : alimentation **12 V banc + masse + CAN-H / CAN-L**. Il affiche en direct le « CAN dashboard » du calculateur (format Speeduino reconnu nativement) et peut enregistrer le trafic CAN brut sur sa carte SD, consultable en WiFi depuis un téléphone — sniffing de base sans PC.
+3. **Branchement n°1 — Afficheur CAN (au choix, non fourni)** : alimentation **12 V banc + masse + CAN-H / CAN-L**. Tout modèle compatible avec le format « CAN dashboard » Speeduino affiche en direct les données du calculateur ; certains modèles peuvent aussi enregistrer le trafic CAN brut — sniffing de base sans PC.
 4. **Branchement n°2 — CANable (au panier, non commandé)** : adaptateur USB-CAN pour le sniffing fin et l'analyse des trames sur PC (SavvyCAN).
 
 **Contrôle** : bus éteint, mesurer au multimètre entre CAN-H et CAN-L : **≈ 60 Ω** attendus si les deux terminaisons de 120 Ω sont en place (§7, contrôle n°7).
@@ -333,7 +333,7 @@ Cette procédure reprend et étoffe la §9 de `SCHEMA.md`. Elle s'applique à la
 - [ ] **Charges réelles** : fermer les **JP-INJ un par un** ; à chaque fermeture, le canal continue de fonctionner et la résistance ciment tiédit progressivement (chaleur franche ou odeur = couper, vérifier le canal)
 - [ ] **Auxiliaires** : pompe à essence (FP) active à la mise du contact simulée puis pendant le régime, ralenti (IDLE) et voyant moteur (MIL) cohérents
 - [ ] **Cliquetis** : monter les atténuateurs KNK **progressivement** depuis le minimum ; vérifier les 2 sorties auxiliaires 0-5 V du calculateur (une par capteur)
-- [ ] **CAN** : alimentation coupée, résistance entre CAN-H et CAN-L ≈ **60 Ω** (deux terminaisons de 120 Ω en parallèle) ; sous tension, les données CAN dashboard s'affichent **en direct sur le Gauge.S** ; analyse fine des trames au CANable si disponible
+- [ ] **CAN** : alimentation coupée, résistance entre CAN-H et CAN-L ≈ **60 Ω** (deux terminaisons de 120 Ω en parallèle) ; sous tension, les données CAN dashboard s'affichent **en direct sur l'afficheur CAN branché** ; analyse fine des trames au CANable si disponible
 - [ ] **EGT** : simulateur thermocouple branché sur un canal mini-K à la fois, valeur lue par le calculateur cohérente avec la consigne du simulateur (millivolts uniquement)
 
 ### Contrôle n°8 — Balayage et cas limites
@@ -365,8 +365,8 @@ Cette procédure reprend et étoffe la §9 de `SCHEMA.md`. Elle s'applique à la
 | Une LED INJ s'éteint quand on ferme son cavalier de charge | Court-circuit ou ciment défectueuse sur le canal, driver du calculateur en protection | Ouvrir le cavalier, mesurer la résistance ciment (**≈ 15 Ω** attendus), inspecter le canal |
 | Les résistances ciment chauffent fort | Fonctionnement prolongé en charge réelle — partiellement normal ; anormal si un seul canal surchauffe seul | Vérifier le rapport cyclique du canal concerné ; aérations du boîtier ; ne pas laisser en charge sans surveillance |
 | Pas de réaction au cliquetis simulé | Atténuateurs au minimum, sinus hors plage, SPI/FSYNC de l'AD9833 non figé | Niveau KNK monté progressivement ; sinus **5-15 kHz** confirmé à l'oscilloscope ; brochage SPI/FSYNC : point « à confirmer » §8.2 de `SCHEMA.md` |
-| Aucune donnée sur le Gauge.S | Bus CAN non alimenté, terminaisons absentes ou en trop, CAN-H/CAN-L inversés, broches CAN du connecteur 88 non affectées | Résistance du bus éteint ≈ **60 Ω** ; paire torsadée ; affectation CAN : point « à confirmer » §8.9 de `SCHEMA.md` ; §6.8 |
-| Le Gauge.S affiche des valeurs incohérentes | Format CAN dashboard non conforme, débit du bus différent | Contrôler les trames brutes (enregistrement SD du Gauge.S, ou CANable + SavvyCAN) et la configuration d'émission CAN du calculateur |
+| Aucune donnée sur l'afficheur CAN | Bus CAN non alimenté, terminaisons absentes ou en trop, CAN-H/CAN-L inversés, broches CAN du connecteur 88 non affectées | Résistance du bus éteint ≈ **60 Ω** ; paire torsadée ; affectation CAN : point « à confirmer » §8.9 de `SCHEMA.md` ; §6.8 |
+| L'afficheur CAN affiche des valeurs incohérentes | Format CAN dashboard non conforme, débit du bus différent | Contrôler les trames brutes (enregistrement du trafic si l'afficheur le permet, ou CANable + SavvyCAN) et la configuration d'émission CAN du calculateur |
 | Une entrée EGT lit n'importe quoi | 5 V ou signal de potentiomètre appliqué sur l'entrée thermocouple (peut endommager le MAX31855) | **Millivolts uniquement**, simulateur type K externe via mini-K (§6.9) |
 
 ---
