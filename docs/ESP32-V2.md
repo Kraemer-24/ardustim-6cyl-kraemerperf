@@ -1,9 +1,9 @@
 # Conception v2 — cœur ESP32 natif (écran OLED, encodeur, USB + WiFi)
 
-**Conception : Christopher Kraemer — KRAEMER_PERF**
-Dossier de conception **v2** — 2026-12-19. Décision de Christopher : remplacer l'Arduino Nano par un **ESP32 qui fait tourner Ardu-Stim nativement**, avec écran OLED, encodeur rotatif, connexion PC conservée (USB) et contrôle WiFi depuis un téléphone.
+**Conception : KRAEMER_PERF**
+Dossier de conception **v2** — 2026-12-19. Décision de KRAEMER_PERF : remplacer l'Arduino Nano par un **ESP32 qui fait tourner Ardu-Stim nativement**, avec écran OLED, encodeur rotatif, connexion PC conservée (USB) et contrôle WiFi depuis un téléphone.
 
-**Statut : dossier de conception, à valider par Christopher. Aucun code écrit, aucune carte modifiée, rien commandé.**
+**Statut : dossier de conception, à valider par KRAEMER_PERF. Aucun code écrit, aucune carte modifiée, rien commandé.**
 Ce document ne remplace ni `hardware/SCHEMA.md` (qui fait foi pour la v1) ni la notice de montage : il décrit ce que la v2 change, et pourquoi. La carte v1 (Nano) reste la référence tant que la v2 n'est pas validée au banc.
 
 > ⚠️ **Honnêteté préalable** : Ardu-Stim est un firmware écrit pour AVR (Arduino Nano/Uno). Il ne se « téléverse » pas sur un ESP32. La v2 est un **portage** : on reprend ses tables de motifs de roues et sa logique de commande, mais le moteur de génération des signaux est à réécrire pour l'ESP32. C'est un développement, pas une configuration. L'estimation d'effort et les risques sont en §7.
@@ -20,7 +20,7 @@ Un seul microcontrôleur, l'ESP32, remplace le Nano et prend en charge :
 - la **commande de l'AD9833** (cliquetis) par SPI — ce qui règle au passage le point « à confirmer » §8.2 de `SCHEMA.md` (broche FSYNC jamais affectée en v1) ;
 - l'**interface locale** : écran OLED + encodeur rotatif ;
 - l'**interface PC** : USB série (configuration, console, flash du firmware) — **conservée, comme demandé** ;
-- l'**interface téléphone** : page web servie par l'ESP32 en WiFi — Christopher travaille depuis son téléphone, sans PC : c'est l'interface principale au quotidien, l'USB reste le recours et l'outil de flash.
+- l'**interface téléphone** : page web servie par l'ESP32 en WiFi — KRAEMER_PERF travaille depuis son téléphone, sans PC : c'est l'interface principale au quotidien, l'USB reste le recours et l'outil de flash.
 
 ### 1.2 Génération des signaux : périphérique RMT, pas de boucle logicielle
 
@@ -65,7 +65,7 @@ Reprendre la procédure de `SCHEMA.md` §9 / notice §7, avec ces contrôles sp�
 
 ## 2. Affectation des broches ESP32
 
-Base retenue : **DevKit 30 broches (ESP32-WROOM-32)** — **à confirmer par Christopher** selon le modèle exact de son stock (voir §6). Règles appliquées :
+Base retenue : **DevKit 30 broches (ESP32-WROOM-32)** — **à confirmer par KRAEMER_PERF** selon le modèle exact de son stock (voir §6). Règles appliquées :
 
 - **UART0 (GPIO1/GPIO3) intouché** : c'est l'USB série (console, flash, protocole de contrôle).
 - **Broches de strap évitées** pour les sorties : GPIO0, 2, 5, 12, 15 (GPIO12 notamment peut empêcher le démarrage selon son niveau au boot).
@@ -234,7 +234,7 @@ En résumé : la v2 change le **cœur** et la **façade**, elle ne touche ni à 
 
 ---
 
-## 7. Points à valider par Christopher
+## 7. Points à valider par KRAEMER_PERF
 
 **Décisions qui lui appartiennent (bloquantes pour la suite) :**
 
@@ -251,9 +251,9 @@ En résumé : la v2 change le **cœur** et la **façade**, elle ne touche ni à 
 - **Risque n°2 — bas régimes** : le découpage des longues durées RMT (came à ~100 tr/min) doit être testé spécifiquement (§1.4 n°3).
 - **Risque n°3 — alimentation** : pics WiFi sur un rail 5 V sous-dimensionné = redémarrages aléatoires. Traité dès la conception (§3.3), à confirmer en charge réelle.
 - **Risque faible** : fronts des buffers en commande 3,3 V (§3.1) et niveau AD9833 en 3,3 V (§3.3) — mesurables en cinq minutes au scope, remèdes connus.
-- **Licence** : les tables et la logique reprises d'Ardu-Stim restent sous la licence du projet Ardu-Stim (communauté Speeduino) — la mention firmware du dépôt s'appliquera au portage comme elle s'applique à la v1. La carte et le boîtier restent la conception originale de Christopher (CERN-OHL-S v2).
+- **Licence** : les tables et la logique reprises d'Ardu-Stim restent sous la licence du projet Ardu-Stim (communauté Speeduino) — la mention firmware du dépôt s'appliquera au portage comme elle s'applique à la v1. La carte et le boîtier restent la conception originale de KRAEMER_PERF (CERN-OHL-S v2).
 - **Filet de sécurité** : tant que la v2 n'a pas passé tous les contrôles du §1.4, **la v1 Nano reste la carte de référence** — le développement ESP32 peut se faire sur breadboard (MB-102 du panier) avec le DevKit du stock, sans toucher au PCB v1.
 
 ---
 
-*Dossier de conception v2 — 2026-12-19. Conception originale : Christopher Kraemer — KRAEMER_PERF. Firmware Ardu-Stim : projet open source de la communauté Speeduino, dont les tables de motifs sont reprises sous sa propre licence — mention conservée pour la partie firmware uniquement.*
+*Dossier de conception v2 — 2026-12-19. Conception originale : KRAEMER_PERF. Firmware Ardu-Stim : projet open source de la communauté Speeduino, dont les tables de motifs sont reprises sous sa propre licence — mention conservée pour la partie firmware uniquement.*

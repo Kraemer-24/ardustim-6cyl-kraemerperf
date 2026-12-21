@@ -1,6 +1,6 @@
 # Notice de montage — ArduStim 6 cylindres full sequential
 
-**Conception : Christopher Kraemer — KRAEMER_PERF**
+**Conception : KRAEMER_PERF**
 Notice v1 — 2026-12-19. Elle accompagne le schéma de principe v1 ([`hardware/schema-cablage.svg`](../hardware/schema-cablage.svg)) et les tables de câblage ([`hardware/SCHEMA.md`](../hardware/SCHEMA.md)).
 Licence du matériel : CERN-OHL-S v2 (voir [`LICENSE`](../LICENSE)). Le firmware Ardu-Stim reste sous sa propre licence (voir §2.2).
 
@@ -383,4 +383,4 @@ Le tableau complet des cavaliers (JP-LVL, JP-INJ1…6, JP-CAN-TERM, atténuateur
 
 ---
 
-*Conception originale : Christopher Kraemer — KRAEMER_PERF. Matériel sous licence CERN-OHL-S v2. Firmware Ardu-Stim : projet open source de la communauté Speeduino, utilisé tel quel sous sa propre licence — mention conservée pour la partie firmware uniquement.*
+*Conception originale : KRAEMER_PERF. Matériel sous licence CERN-OHL-S v2. Firmware Ardu-Stim : projet open source de la communauté Speeduino, utilisé tel quel sous sa propre licence — mention conservée pour la partie firmware uniquement.*

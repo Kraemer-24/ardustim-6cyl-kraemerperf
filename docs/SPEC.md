@@ -2,7 +2,7 @@
 
 Préparé le 2026-12-18. **Rien commandé, rien acheté.** Ce dossier sert de base de décision avant toute commande.
 
-Objectif : un banc de test propre et durable pour le calculateur Speeduino STM32F407 maison de l'E36 turbo (M50, prise Motronic 88 broches). La carte de simulation est une **conception originale de Christopher Kraemer (KRAEMER_PERF)**, dessinée pour son cas : **6 cylindres en full sequential**, section cliquetis, et **boîtier imprimé 3D** sur sa Creality K2 Plus.
+Objectif : un banc de test propre et durable pour le calculateur Speeduino STM32F407 maison de l'E36 turbo (M50, prise Motronic 88 broches). La carte de simulation est une **conception originale de KRAEMER_PERF**, dessinée pour son cas : **6 cylindres en full sequential**, section cliquetis, et **boîtier imprimé 3D** sur sa Creality K2 Plus.
 
 ---
 
@@ -23,8 +23,8 @@ Autour du Nano, la carte de simulation ajoute :
 - Des **LED** branchées sur les sorties du calculateur testé (injecteurs, allumage, pompe, ralenti…) pour voir en direct ce que le calculateur commande, et vérifier l'ordre d'allumage **1-5-3-6-2-4**
 - Des **borniers à vis** pour un câblage propre et réversible
 
-### La carte de Christopher (conception originale)
-La carte elle-même est dessinée par Christopher, pour son calculateur et son atelier. Ses choix de conception :
+### La carte de KRAEMER_PERF (conception originale)
+La carte elle-même est dessinée par KRAEMER_PERF, pour son calculateur et son atelier. Ses choix de conception :
 
 - **12 voies de visualisation : 6 INJ + 6 IGN**, sérigraphiées dans l'ordre d'allumage 1-5-3-6-2-4
 - **Section cliquetis** par module AD9833, à **2 sorties** (une par capteur d'origine)
@@ -80,7 +80,7 @@ Chaque potentiomètre sort une tension 0-5 V propre, avec point de test accessib
 - Chaque ligne étiquetée côté PCB (sérigraphie) et côté faisceau
 
 ### 2.7 Alimentation et protections
-- Entrée **12 V** depuis l'alimentation de banc de Christopher (courant limité), **fusible 3 A en série** dès l'entrée (fusibles déjà au panier ; porte-fusible à re-vérifier, voir §3)
+- Entrée **12 V** depuis l'alimentation de banc de KRAEMER_PERF (courant limité), **fusible 3 A en série** dès l'entrée (fusibles déjà au panier ; porte-fusible à re-vérifier, voir §3)
 - Régulation 5 V propre pour le Nano, les potentiomètres et la logique ; masse signal séparée de la masse puissance sur le PCB, réunies en un point (point unique côté potentiomètres)
 - Polyfuse ou fusible sur la rail 5 V, diode de protection contre l'inversion de polarité
 - Aucun branchement au véhicule : banc uniquement
@@ -160,7 +160,7 @@ Boîtier fermé en 2 parties (fond + façade vissée), imprimé sur la **Crealit
 - **Structure** : entretoises et inserts filetés pour le PCB, pieds antidérapants, aérations latérales légères (les résistances ciment chauffent en charge réelle), vis de façade démontables (le boîtier doit s'ouvrir pour dépanner)
 
 ### 4.3 Dimensions
-- **À figer seulement une fois le PCB routé.** Cible de travail : PCB ~160 × 100 mm → boîtier ~175 × 115 × 55 mm (marges de montage, hauteur des potentiomètres et des résistances ciment comprises). Les cotes définitives seront celles du PCB de Christopher, mesuré en main.
+- **À figer seulement une fois le PCB routé.** Cible de travail : PCB ~160 × 100 mm → boîtier ~175 × 115 × 55 mm (marges de montage, hauteur des potentiomètres et des résistances ciment comprises). Les cotes définitives seront celles du PCB de KRAEMER_PERF, mesuré en main.
 
 ### 4.4 Matériau et paramètres
 - **PETG conseillé** (tenue mécanique et thermique suffisante pour un outil de banc, facile à imprimer) ; **ASA** en alternative si le boîtier doit vivre près d'une source chaude — le PLA est à éviter (ramollit dès ~55 °C, les résistances de charge chauffent)
@@ -173,7 +173,7 @@ Boîtier fermé en 2 parties (fond + façade vissée), imprimé sur la **Crealit
 
 1. **Figer le schéma** : dessiner le schéma de la carte dans EasyEDA selon le cahier des charges du §2 (12 LED, section AD9833, charges commutables, connecteur 88) et figer les cotes du PCB.
 2. **Prototyper sur breadboard MB-102** avec le Nano et le firmware Ardu-Stim : valider 60-2 + came à l'oscilloscope FNIRSI avant de router quoi que ce soit.
-3. **Router le PCB** (2 couches, composants traversants), générer les Gerber, devis JLCPCB/PCBWay — **commande seulement sur feu vert de Christopher**.
+3. **Router le PCB** (2 couches, composants traversants), générer les Gerber, devis JLCPCB/PCBWay — **commande seulement sur feu vert de KRAEMER_PERF**.
 4. **Souder le PCB** : d'abord l'alimentation et le régulateur 5 V, contrôle à vide (tensions, consommation, rien ne chauffe), puis Nano, potentiomètres, LED, borniers.
 5. **Flasher Ardu-Stim** depuis l'interface PC officielle (motif 60-2, régime potentiomètre + PC).
 6. **Valider chaque signal à l'oscilloscope, simulateur seul** : forme et amplitude du 60-2 et de la came, synchronisation des deux, plages 0-5 V de chaque potentiomètre, sinus AD9833 de 5 à 15 kHz sur les 2 sorties, niveaux au minimum.
@@ -192,9 +192,9 @@ Boîtier fermé en 2 parties (fond + façade vissée), imprimé sur la **Crealit
 
 ---
 
-## 6. Ce qui reste à décider par Christopher (avant toute commande)
+## 6. Ce qui reste à décider par KRAEMER_PERF (avant toute commande)
 
-1. **Base du PCB** : tranché — carte **100 % maison**, conception originale de Christopher (aucune reprise d'un design existant).
+1. **Base du PCB** : tranché — carte **100 % maison**, conception originale de KRAEMER_PERF (aucune reprise d'un design existant).
 2. **Format du PCB** : la cible ~160 × 100 mm te convient-elle (elle conditionne le boîtier) ?
 3. **Option relais « sonores »** (pompe + check) : oui ou LED seules ?
 4. **Cliquetis** : 1 module AD9833 commuté sur les 2 sorties, ou **2 modules** pour 2 voies simultanées indépendantes (+~11 €) ?
