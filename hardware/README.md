@@ -43,7 +43,7 @@ The schematic v1 deliberately leaves the following points open; they are detaile
 
 ## Design basis
 
-This board is an **original design by Christopher Kraemer (KRAEMER_PERF)**, drawn to his own specification — 6-cylinder full sequential for his STM32F407 ECU project. The design choices are his:
+This board is an **original design by KRAEMER_PERF**, drawn to his own specification — 6-cylinder full sequential for his STM32F407 ECU project. The design choices are his:
 
 - Visualisation laid out in **firing order 1-5-3-6-2-4**, so a phasing error shows at a glance
 - **Real, switchable injector loads** (cement resistors) instead of LED-only outputs, to test the ECU drivers under real current

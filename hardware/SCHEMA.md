@@ -1,8 +1,8 @@
 # Schéma de montage / câblage — ArduStim 6 cylindres full sequential
 
-**Conception : Christopher Kraemer — KRAEMER_PERF**
+**Conception : KRAEMER_PERF**
 Schéma de principe **v1** (2026-12-19), dessiné strictement à partir de `docs/SPEC.md`. Dessin associé : [`schema-cablage.svg`](schema-cablage.svg).
-**Statut : à valider par Christopher avant tout routage PCB. Rien n'est commandé.**
+**Statut : à valider par KRAEMER_PERF avant tout routage PCB. Rien n'est commandé.**
 
 > Règle appliquée partout dans ce document : tout ce qui n'est pas vérifié est marqué **« à confirmer »**. Les numéros de broches Motronic (ajoutés le 2026-12-19) ne viennent pas de la spec : ils ont été recherchés sur le web et **croisés entre au moins deux sources indépendantes** (voir §3.1) — aucun numéro n'a été écrit de mémoire.
 
@@ -79,7 +79,7 @@ Chaque broche utilisée par la carte a été confirmée par **au moins deux** de
 
 - **Broche 14** — sources contradictoires : le Bentley (table 3.3.1) la liste comme « entrée débitmètre », le manuel TECm comme « masse capteurs ». Non utilisée par la carte : laissée de côté, ne rien y brancher.
 - **Broche 26** — numéro certain (alimentation 12 V du DME), nature débattue : « 12 V permanent, borne 30 » (Bentley) contre « 12 V commuté » (TECm). Sans impact au banc si le F407 est alimenté en 54/56.
-- **AUX1 / AUX2** — voir §4.3 : sorties libres du F407, affectation à choisir par Christopher.
+- **AUX1 / AUX2** — voir §4.3 : sorties libres du F407, affectation à choisir par KRAEMER_PERF.
 
 **Connectique :** connecteur **femelle 88 broches type Motronic** monté en face arrière ou latérale (branchement direct sur le calculateur, comme dans la voiture) **+ bornier à pince étiqueté en parallèle** (breakout) reprenant chaque ligne, pour intercepter/mesurer facilement — points de test prioritaires : vilebrequin, came, MAP, TPS. Chaque ligne est étiquetée côté PCB (sérigraphie) et côté faisceau.
 
@@ -200,7 +200,7 @@ Option **non tranchée** (SPEC §6) : mini-relais 5 V en parallèle des LED pomp
 6. **Polarité exacte des sorties allumage du F407** pour le sens de branchement des LED IGN.
 7. **Alimentation du calculateur par le banc** (+12V/+5V via le connecteur 88) : la spec ne dit pas si le F407 est alimenté par le simulateur ou par une alimentation séparée.
 8. **Décisions ouvertes de la SPEC §6** impactant le schéma : option mini-relais sonores (pompe/check), 1 ou 2 modules AD9833, source du connecteur 88 broches (récupération ou neuf).
-9. **Affectation définitive des broches CAN du connecteur 88** : le CAN du F407 (absent du Motronic d'origine) sortira sur des broches libres (candidates : AUX1/AUX2) ou uniquement sur le bornier — à figer au routage (voir §3.2). L'afficheur **Gauge.S** du banc est déjà en possession de Christopher (deux exemplaires : une ancienne et une récente version), aucun achat à prévoir.
+9. **Affectation définitive des broches CAN du connecteur 88** : le CAN du F407 (absent du Motronic d'origine) sortira sur des broches libres (candidates : AUX1/AUX2) ou uniquement sur le bornier — à figer au routage (voir §3.2). L'afficheur **Gauge.S** du banc est déjà en possession de KRAEMER_PERF (deux exemplaires : une ancienne et une récente version), aucun achat à prévoir.
 
 ---
 
@@ -219,4 +219,4 @@ Extraite du plan de fabrication et de test de la SPEC (§5) — **banc uniquemen
 
 ---
 
-*Firmware Ardu-Stim : projet open source de la communauté Speeduino — mention conservée pour la partie firmware uniquement. La carte, ce schéma et son câblage sont la conception originale de Christopher Kraemer (KRAEMER_PERF).*
+*Firmware Ardu-Stim : projet open source de la communauté Speeduino — mention conservée pour la partie firmware uniquement. La carte, ce schéma et son câblage sont la conception originale de KRAEMER_PERF.*
