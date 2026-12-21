@@ -43,14 +43,15 @@ The LED kit and resistor kit in the cart (§1) remain useful as top-up stock, bu
 | Item | Estimate | Note |
 |---|---|---|
 | Fabricated PCB (×5) at JLCPCB or PCBWay | see §3 | The main item of the project |
-| Screw terminals 2- and 3-pin (5.08 mm and/or 3.5 mm pitch) | ~3–6 € per lot | ECU inputs + sensor outputs |
+| Screw terminals 2-pin, 5.00 mm pitch (Phoenix MKDS type) | ~3–6 € per lot | Power + CAN blocks J1 / JCAN1 / JCAN2 (unchanged) |
+| Push-in spring terminal blocks, 3-position, 3.5 mm pitch — **Phoenix Contact PT 1,5/ 3-3,5-H** ×11 | ~1–2 € each, ~11–22 € for 11 (estimate, to verify) | **JB1–JB11 breakout blocks** on the PCB (footprint `TerminalBlock_Phoenix_PT-1,5-3-3.5-H_1x03_P3.50mm_Horizontal`) — tool-free rewiring between M50 / M52 pinouts; lever-type equivalents (e.g. WAGO 250 series, 3.5 mm) fit the same pads if preferred |
 | Female Motronic 88-pin connector | salvage or ~15–30 € | Breaker / donor harness / new — price varies a lot, verify before buying |
 | 100 kΩ potentiometer (CLT) | ~1–2 € | If not already in workshop stock |
 | Mini 5 V relays ×2–4 (optional "audible" option) | ~3–5 € | Only if the relay option is chosen |
 | 2nd AD9833 module (optional, 2 simultaneous knock channels) | ~11 € | Only if that option is chosen |
 | Switches / jumpers / standoffs / enclosure hardware | ~3–5 € | Load switching, PCB mounting |
 | PETG or ASA filament for the enclosure | workshop stock | See enclosure/README.md |
-| **Subtotal additions (excl. PCB and 88-pin connector)** | **~10–20 €** | |
+| **Subtotal additions (excl. PCB and 88-pin connector)** | **~20–40 €** | |
 
 ## 3. PCB fabrication cost (indicative ranges — to be confirmed by an online quote)
 
@@ -65,6 +66,6 @@ These are realistic market ranges, **not verified prices**: the exact price depe
 
 - Already selected on AliExpress: **125,93 €** (not ordered)
 - Fabricated PCB, delivered: **~15–40 €**
-- Small additions (terminals, hardware, 100 kΩ CLT pot…): **~10–20 €**
+- Small additions (terminals incl. the 11 push-in breakout blocks, hardware, 100 kΩ CLT pot…): **~20–40 €**
 - 88-pin connector: **0 € (salvaged) to ~30 €**
-- **Project total: ~150–215 €** depending on options, excluding the optional relays / 2nd AD9833
+- **Project total: ~160–235 €** depending on options, excluding the optional relays / 2nd AD9833
