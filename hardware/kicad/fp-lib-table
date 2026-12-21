@@ -1,0 +1,3 @@
+(fp_lib_table
+  (lib (name "KP")(type "KiCad")(uri "${KIPRJMOD}/KP.pretty")(options "")(descr "Empreintes sur mesure KRAEMER_PERF : socket Nano, connecteur Motronic 88, resistance ciment 10 W"))
+)

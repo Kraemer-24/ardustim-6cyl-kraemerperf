@@ -1,0 +1,3 @@
+(sym_lib_table
+  (lib (name "KP")(type "KiCad")(uri "${KIPRJMOD}/KP.kicad_sym")(options "")(descr "Symboles sur mesure KRAEMER_PERF"))
+)
