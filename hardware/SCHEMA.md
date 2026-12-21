@@ -23,7 +23,7 @@ Schéma de principe **v1** (2026-12-19), dessiné strictement à partir de `docs
 | `INJ1…INJ6` | Retours calculateur | Sorties injecteurs du calculateur → LED + charges |
 | `IGN1…IGN6` | Retours calculateur | Sorties allumage du calculateur → LED seules |
 | `FP`, `IDLE`, `MIL`, `AUX1`, `AUX2` | Retours calculateur | Sorties auxiliaires → LED |
-| `CAN_H` / `CAN_L` | Bus CAN différentiel (paire torsadée) | Sortie CAN du F407 (SN65HVD230) → bus de banc : afficheur Gauge.S + adaptateur CANable (voir §3.2) |
+| `CAN_H` / `CAN_L` | Bus CAN différentiel (paire torsadée) | Sortie CAN du F407 (SN65HVD230) → bus de banc : afficheur CAN au choix de l'utilisateur + adaptateur CANable (voir §3.2) |
 
 **Masses :** `GND_SIG` et `GND_PWR` sont **séparées sur toute la carte** et réunies en **un seul point** (étoile), côté potentiomètres, avant retour au bornier d'entrée J1. Aucun autre pont entre les deux masses.
 
@@ -89,7 +89,7 @@ Chaque broche utilisée par la carte a été confirmée par **au moins deux** de
 
 **EGT — hors carte :** les 6 entrées thermocouple type K du F407 (MAX31855) se testent avec le simulateur thermocouple externe du banc, déplacé de canal en canal via les connecteurs mini-K. Le simulateur sort en **millivolts** : ne jamais injecter de 5 V ni une sortie de potentiomètre sur une entrée EGT. Rien de l'EGT n'est intégré à ce PCB.
 
-**CAN :** le bus CAN du F407 a sa propre section de banc, détaillée en **§3.2** (reprise CAN-H/CAN-L sur le bornier, terminaisons 120 Ω JP-CAN-TERM, afficheur Gauge.S et adaptateur CANable). Objectif de la section cliquetis : valider les **2 sorties auxiliaires 0-5 V séparées** du F407 (une par capteur) et la diffusion des niveaux/pic/alerte en CAN dashboard.
+**CAN :** le bus CAN du F407 a sa propre section de banc, détaillée en **§3.2** (reprise CAN-H/CAN-L sur le bornier, terminaisons 120 Ω JP-CAN-TERM, afficheur CAN au choix et adaptateur CANable). Objectif de la section cliquetis : valider les **2 sorties auxiliaires 0-5 V séparées** du F407 (une par capteur) et la diffusion des niveaux/pic/alerte en CAN dashboard.
 
 ### 3.2 Bus CAN de banc (bloc 7 du schéma)
 
@@ -99,10 +99,10 @@ Le Motronic M50 d'origine n'a **pas de bus CAN** : le CAN est une fonction du ca
 |---|---|
 | Reprise du bus | CAN-H / CAN-L reprises depuis le calculateur sur le **bornier à pince étiqueté** (breakout JB6, en parallèle du connecteur 88) ; **paire torsadée** entre la carte et les appareils de banc |
 | Terminaisons | **120 Ω commutable par cavalier (JP-CAN-TERM)** à **chaque extrémité** du bus de banc. **Consigne : terminaison activée côté carte si le calculateur est en bout de ligne** — un bus CAN sain compte exactement deux terminaisons de 120 Ω, une à chaque bout |
-| Branchement n°1 — **Gauge.S (Sorek)** | Afficheur CAN de banc : alimentation **12 V banc + masse + CAN-H / CAN-L**. Il affiche **en direct** les données CAN dashboard du calculateur pendant les essais (le protocole CAN Speeduino est reconnu nativement). Bonus : il peut **enregistrer le trafic CAN brut sur sa carte SD** et se consulter en **WiFi depuis un téléphone** → sniffing de base **sans PC** |
+| Branchement n°1 — **Afficheur CAN au choix de l'utilisateur** | N'importe quel dashboard / afficheur CAN compatible avec le format « CAN dashboard » Speeduino convient : alimentation **12 V banc + masse + CAN-H / CAN-L**, affichage **en direct** des données du calculateur pendant les essais. Le choix du modèle est libre (afficheur du commerce, écran DIY à base d'ESP32, etc.) ; certains modèles peuvent en plus **enregistrer le trafic CAN brut** → sniffing de base **sans PC** |
 | Branchement n°2 — **CANable (USB-CAN)** | Sniffing et analyse fine des trames (décodage, enregistrement long) — **nécessite un PC** (logiciel SavvyCAN). Déjà au panier AliExpress (voir SPEC §3.1) |
 
-Le Gauge.S est un appareil de banc **externe** (hors carte, et hors panier actuel) : il ne fait pas partie du PCB, il se branche sur le bus comme dans la voiture.
+L'afficheur CAN est un appareil de banc **externe** (hors carte, et hors panier) : il ne fait pas partie du PCB, chacun branche le modèle de son choix sur le bus, comme dans la voiture.
 
 ---
 
@@ -200,7 +200,7 @@ Option **non tranchée** (SPEC §6) : mini-relais 5 V en parallèle des LED pomp
 6. **Polarité exacte des sorties allumage du F407** pour le sens de branchement des LED IGN.
 7. **Alimentation du calculateur par le banc** (+12V/+5V via le connecteur 88) : la spec ne dit pas si le F407 est alimenté par le simulateur ou par une alimentation séparée.
 8. **Décisions ouvertes de la SPEC §6** impactant le schéma : option mini-relais sonores (pompe/check), 1 ou 2 modules AD9833, source du connecteur 88 broches (récupération ou neuf).
-9. **Affectation définitive des broches CAN du connecteur 88** : le CAN du F407 (absent du Motronic d'origine) sortira sur des broches libres (candidates : AUX1/AUX2) ou uniquement sur le bornier — à figer au routage (voir §3.2). L'afficheur **Gauge.S** du banc est déjà en possession de KRAEMER_PERF (deux exemplaires : une ancienne et une récente version), aucun achat à prévoir.
+9. **Affectation définitive des broches CAN du connecteur 88** : le CAN du F407 (absent du Motronic d'origine) sortira sur des broches libres (candidates : AUX1/AUX2) ou uniquement sur le bornier — à figer au routage (voir §3.2).
 
 ---
 
@@ -214,7 +214,7 @@ Extraite du plan de fabrication et de test de la SPEC (§5) — **banc uniquemen
 4. **Signaux à vide (oscilloscope FNIRSI)** : forme et amplitude du 60-2 et de la came, synchronisation des deux, plages 0-5 V de chaque potentiomètre capteur (TPS, MAP, IAT, CLT, O2, spare), sinus AD9833 de 5 à 15 kHz sur les 2 sorties.
 5. **Adaptation VR** : vérifier à l'oscilloscope le signal **après** l'étage d'adaptation avant de le présenter à l'entrée VR du calculateur.
 6. **Branchement calculateur** : raccorder le F407 via le connecteur 88 broches ; démarrage à régime faible ; vérifier dans **TunerStudio** que le calculateur voit régime, TPS, MAP, IAT, CLT et lambda simulés, **sans perte de synchro**.
-7. **Test des sorties** : LED INJ/IGN dans l'ordre **1-5-3-6-2-4** d'abord en LED seules, puis fermer les JP-INJ un par un pour passer en charge réelle ; vérifier pompe, ralenti, check ; sorties auxiliaires cliquetis 0-5 V ; trames CAN dashboard affichées **en direct sur le Gauge.S** et contrôlées en analyse fine au CANable (terminaisons JP-CAN-TERM fermées aux deux extrémités du bus) ; entrées EGT une par une au simulateur thermocouple (millivolts).
+7. **Test des sorties** : LED INJ/IGN dans l'ordre **1-5-3-6-2-4** d'abord en LED seules, puis fermer les JP-INJ un par un pour passer en charge réelle ; vérifier pompe, ralenti, check ; sorties auxiliaires cliquetis 0-5 V ; trames CAN dashboard affichées **en direct sur l'afficheur CAN branché** et contrôlées en analyse fine au CANable (terminaisons JP-CAN-TERM fermées aux deux extrémités du bus) ; entrées EGT une par une au simulateur thermocouple (millivolts).
 8. **Balayage et cas limites** : balayage de régime montée/descente, perte de came simulée, TPS/MAP aux extrêmes, coupure capteur — le calculateur doit réagir comme prévu.
 
 ---

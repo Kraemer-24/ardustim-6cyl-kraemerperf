@@ -24,7 +24,7 @@
 ## Schematic state (v1)
 
 - **Motronic 88-pin pinout filled in and cross-checked** for the **M50B25TU DME (Bosch Motronic 3.3.1)**: every pin used by the board was confirmed by at least two independent sources (Bentley E36 Service Manual §130 via projekt36, Electromotive TECm manual §7.4, rusEFI BMW Motronic 88 adapter) — sources and residual uncertainties are documented in [`SCHEMA.md`](SCHEMA.md) §3.1. ⚠️ Not to be confused with the Motronic 3.1 (M50 without VANOS), whose pinout differs.
-- **Bench CAN bus included** (block ⑦): CAN-H / CAN-L breakout with switchable 120 Ω terminations (JP-CAN-TERM), connection points for the Gauge.S CAN display (already owned, ×2) and a CANable USB-CAN adapter for frame sniffing — see [`SCHEMA.md`](SCHEMA.md) §3.2.
+- **Bench CAN bus included** (block ⑦): CAN-H / CAN-L breakout with switchable 120 Ω terminations (JP-CAN-TERM), connection points for any CAN dashboard display of the user's choice (Speeduino CAN dashboard format) and a CANable USB-CAN adapter for frame sniffing — see [`SCHEMA.md`](SCHEMA.md) §3.2.
 - **Still to come:** the EasyEDA source files. The **PCB layout** (160 × 100 mm, 2 layers, through-hole) and the **Gerber files** for JLCPCB are delivered — see the PCB v1 section below. The 3D enclosure can now be modelled from the frozen board dimensions.
 
 ## Open points — honestly listed
